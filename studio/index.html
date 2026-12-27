@@ -114,7 +114,7 @@ function dbGetAll(){return new Promise(resolve=>{if(!db){resolve([]);return}cons
 function dbPut(p){return new Promise((resolve,reject)=>{if(!db){try{localStorage.setItem('2dgs_'+p.id,JSON.stringify(p));resolve();}catch(e){reject(e)}return}const r=db.transaction(STORE,'readwrite').objectStore(STORE).put(p);r.onsuccess=()=>resolve();r.onerror=()=>reject(r.error)})}
 function dbDelete(id){return new Promise(resolve=>{if(!db){localStorage.removeItem('2dgs_'+id);resolve();return}const r=db.transaction(STORE,'readwrite').objectStore(STORE).delete(id);r.onsuccess=()=>resolve();r.onerror=()=>resolve()})}
 function starter(name,genre,orientation,view){const portrait=orientation==='portrait';return{id:uid(),name,genre,orientation,view,width:portrait?450:800,height:portrait?800:450,updated:Date.now(),objects:[
-{id:uid(),type:'rect',name:'Гравець',x:90,y:250,w:42,h:54,color:'#6750a4',rotation:0,visible:true},
+{id:uid(),type:'player',behavior:'player',physics:true,speed:4,name:'Гравець',x:90,y:250,w:42,h:54,color:'#6750a4',rotation:0,visible:true},
 {id:uid(),type:'platform',name:'Земля',x:0,y:390,w:800,h:60,color:'#78a66a',rotation:0,visible:true}
 ]}}
 async function init(){try{db=await openDB()}catch(e){db=null}projects=await dbGetAll();if(!projects.length){for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('2dgs_'))try{projects.push(JSON.parse(localStorage.getItem(k)))}catch(e){}}}renderProjects()}
