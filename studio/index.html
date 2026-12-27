@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6750a4">
+<title>2D Game Studio</title>
+<style>
+:root{--bg:#f7f5fb;--surface:#fff;--surface2:#eeeaf5;--ink:#211d29;--muted:#6f6879;--primary:#6750a4;--onprimary:#fff;--outline:#d8d1e2;--shadow:0 8px 28px #211d2910}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select{font:inherit}button{border:0;cursor:pointer;color:inherit}
+.app{min-height:100dvh}.topbar{height:64px;display:flex;align-items:center;gap:12px;padding:0 20px;background:var(--surface);border-bottom:1px solid var(--outline);position:sticky;top:0;z-index:5}
+.logo{width:34px;height:34px;border-radius:12px;background:var(--primary);display:grid;place-items:center;color:white;font-weight:800}.brand{font-weight:750;font-size:17px}.top-spacer{flex:1}.pill{font-size:12px;padding:5px 10px;border-radius:99px;background:var(--surface2);color:var(--muted)}
+.btn{padding:10px 15px;border-radius:14px;background:var(--surface2);font-weight:650}.btn.primary{background:var(--primary);color:var(--onprimary)}.btn.tonal{background:#e9e1f8;color:#49377d}.btn.danger{background:#f8e3e4;color:#9a3038}.btn:disabled{opacity:.45;cursor:not-allowed}
+main{max-width:1400px;margin:auto;padding:24px}.welcome{padding:26px;border-radius:24px;background:linear-gradient(120deg,#e9e2f8,#f4edf8);margin-bottom:22px}.welcome h1{margin:0 0 6px;font-size:clamp(25px,4vw,36px)}.muted{color:var(--muted)}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 12px}.section-head h2{font-size:20px;margin:0}.project-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}.project-card{background:var(--surface);border:1px solid var(--outline);border-radius:20px;padding:16px;box-shadow:var(--shadow)}.project-thumb{height:110px;border-radius:14px;background:linear-gradient(135deg,#d8e5fa,#eee1f7);display:grid;place-items:center;font-size:38px;margin-bottom:12px}.project-card h3{margin:0 0 4px}.project-actions{display:flex;gap:8px;margin-top:14px}.project-actions button{flex:1}
+.empty{padding:34px;text-align:center;border:1px dashed var(--outline);border-radius:20px;color:var(--muted)}
+.editor{display:none}.editor.active{display:block}.home.hidden{display:none}
+.editor-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}.editor-head h2{font-size:18px;margin:0}.editor-layout{display:grid;grid-template-columns:220px minmax(250px,1fr) 250px;gap:14px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--outline);border-radius:18px;padding:14px;box-shadow:var(--shadow);min-width:0}.panel h3{font-size:14px;margin:0 0 12px}.tool-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tool-list button,.asset-btn{background:var(--surface2);border-radius:12px;padding:10px 6px;font-size:13px}.tool-list button span{display:block;font-size:20px}.scene-wrap{background:#e9e6ee;border-radius:18px;padding:12px;min-width:0}.scene-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}.scene-stage{position:relative;width:100%;height:min(62vh,600px);min-height:300px;display:grid;place-items:center;overflow:hidden;border-radius:12px;background-color:#d7d3dc;background-image:radial-gradient(#aaa4b3 1px,transparent 1px);background-size:18px 18px}
+#gameCanvas{background:#fff;box-shadow:0 4px 18px #0002;touch-action:none;max-width:100%;max-height:100%}
+.field{display:grid;gap:4px;margin:9px 0}.field label{font-size:12px;color:var(--muted)}.field input,.field select{width:100%;padding:9px 10px;border:1px solid var(--outline);border-radius:10px;background:var(--bg);color:var(--ink)}
+.fields-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.object-list{display:grid;gap:6px;max-height:220px;overflow:auto;margin-bottom:14px}.object-item{display:flex;align-items:center;gap:8px;text-align:left;background:var(--surface2);border-radius:10px;padding:8px;font-size:13px}.object-item.active{outline:2px solid var(--primary)}.object-item span:last-child{margin-left:auto;color:var(--muted)}
+.notice{font-size:12px;color:var(--muted);margin-top:10px}.bottom-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.modal-backdrop{position:fixed;inset:0;background:#17131f80;z-index:20;display:none;align-items:center;justify-content:center;padding:16px}.modal-backdrop.show{display:flex}.modal{width:min(520px,100%);background:var(--surface);border-radius:24px;padding:22px;max-height:90dvh;overflow:auto}.modal h2{margin:0 0 16px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#302b38;color:white;padding:11px 16px;border-radius:99px;z-index:50;display:none;max-width:90%;text-align:center}
+.tool-screen{display:none}.tool-screen.active{display:block}.drawing-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.drawing-area{background:#e9e6ee;border-radius:16px;padding:12px;display:grid;place-items:center;min-height:320px}.drawing-area canvas{background:white;max-width:100%;touch-action:none;border-radius:6px;box-shadow:0 3px 15px #0002}.editor-canvas{width:min(100%,640px);height:auto}
+@media(max-width:900px){.editor-layout{grid-template-columns:190px minmax(0,1fr)}.inspector-panel{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:14px}.inspector-panel h3{grid-column:1/-1}}
+@media(max-width:620px){main{padding:14px}.topbar{padding:0 14px}.editor-layout{grid-template-columns:1fr}.panel{padding:12px}.scene-stage{height:48vh;min-height:260px}.inspector-panel{display:block}.tool-list{grid-template-columns:repeat(4,1fr)}.tool-list button{font-size:11px;padding:8px 3px}.tool-list button span{font-size:18px}.editor-head .top-spacer{display:none}.editor-head{align-items:flex-start}.project-grid{grid-template-columns:1fr}.welcome{padding:20px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+ <div class="logo">2D</div><div class="brand">Game Studio</div><span class="pill" id="versionPill">v0.1 prototype</span><div class="top-spacer"></div>
+ <button class="btn" id="homeBtn" style="display:none">← Проєкти</button>
+</header>
+<main>
+<section class="home" id="home">
+ <div class="welcome"><h1>Створюй власні 2D-ігри</h1><div class="muted">Твоя маленька студія — прямо у браузері.</div><div style="margin-top:18px"><button class="btn primary" id="newProjectBtn">＋ Новий проєкт</button></div></div>
+ <div class="section-head"><h2>Мої проєкти</h2><span class="muted" id="projectCount">0 проєктів</span></div>
+ <div class="project-grid" id="projectGrid"></div>
+ <div class="notice">Проєкти зберігаються локально в цьому браузері. Щоб перенести їх на інший пристрій, скористайся експортом.</div>
+</section>
+<section class="editor" id="editor">
+ <div class="editor-head"><button class="btn" id="backBtn">← Назад</button><h2 id="projectTitle">Мій проєкт</h2><span class="pill" id="projectMeta"></span><div class="top-spacer"></div><button class="btn" id="saveBtn">Зберегти</button><button class="btn tonal" id="exportBtn">Експорт</button><button class="btn primary" id="playBtn">▶ Грати</button></div>
+ <div id="mainEditor">
+ <div class="editor-layout">
+  <aside class="panel">
+   <h3>Додати об'єкт</h3>
+   <div class="tool-list">
+    <button data-add="rect"><span>▰</span>Прямокутник</button><button data-add="circle"><span>●</span>Коло</button>
+    <button data-add="platform"><span>▬</span>Платформа</button><button data-add="text"><span>T</span>Текст</button>
+   </div>
+   <h3 style="margin-top:20px">Ресурси</h3>
+   <div class="tool-list">
+    <button id="pixelTool"><span>▦</span>Pixel Art</button><button id="graphicTool"><span>✎</span>Малювальник</button>
+    <button id="imageImport"><span>▧</span>Завантажити</button><button id="addBackground"><span>▤</span>Фон</button>
+   </div>
+   <input type="file" id="imageFile" accept="image/png,image/jpeg,image/webp" hidden>
+   <h3 style="margin-top:20px">Об'єкти сцени</h3><div class="object-list" id="objectList"></div>
+   <div class="notice">Перетягни об'єкт на сцені або вибери його тут.</div>
+  </aside>
+  <section class="scene-wrap">
+   <div class="scene-top"><strong>Сцена 1</strong><span class="pill" id="sceneSize">800 × 450</span></div>
+   <div class="scene-stage"><canvas id="gameCanvas" width="800" height="450"></canvas></div>
+   <div class="bottom-tools"><button class="btn" id="fitBtn">Підігнати сцену</button><button class="btn" id="clearBtn">Очистити сцену</button></div>
+  </section>
+  <aside class="panel inspector-panel">
+   <div><h3>Властивості об'єкта</h3><div id="inspector"><div class="muted">Вибери об'єкт, щоб змінити його властивості.</div></div></div>
+   <div><h3>Налаштування сцени</h3>
+    <div class="field"><label>Ширина</label><input id="sceneWidth" type="number" min="160" max="1920" value="800"></div>
+    <div class="field"><label>Висота</label><input id="sceneHeight" type="number" min="160" max="1920" value="450"></div>
+    <button class="btn tonal" id="applyScene">Застосувати розмір</button>
+   </div>
+  </aside>
+ </div></div>
+ <section class="tool-screen" id="pixelScreen">
+  <div class="panel"><div class="editor-head"><button class="btn" data-return>← До сцени</button><h2>Pixel Art Editor</h2><span class="top-spacer"></span><button class="btn primary" id="pixelAdd">Додати на сцену</button></div>
+  <div class="drawing-toolbar"><label class="btn">Колір <input type="color" id="pixelColor" value="#333333" style="width:28px;border:0;background:none;vertical-align:middle"></label><button class="btn" id="pixelErase">Гумка</button><button class="btn" id="pixelClear">Очистити</button><button class="btn" id="pixelSave">Зберегти PNG</button><label class="btn">Розмір <select id="pixelSize"><option>16</option><option selected>24</option><option>32</option><option>48</option></select></label></div>
+  <div class="drawing-area"><canvas id="pixelCanvas" width="384" height="384" class="editor-canvas"></canvas></div><div class="notice">Малюй пальцем або мишкою по клітинках. Поточний малюнок можна додати як спрайт.</div></div>
+ </section>
+ <section class="tool-screen" id="graphicScreen">
+  <div class="panel"><div class="editor-head"><button class="btn" data-return>← До сцени</button><h2>Графічний редактор</h2><span class="top-spacer"></span><button class="btn primary" id="graphicAdd">Додати на сцену</button></div>
+  <div class="drawing-toolbar"><label class="btn">Колір <input type="color" id="graphicColor" value="#6750a4" style="width:28px;border:0;background:none;vertical-align:middle"></label><select id="graphicToolSelect" class="btn"><option value="pen">Пензель</option><option value="line">Лінія</option><option value="rect">Прямокутник</option><option value="circle">Коло</option></select><button class="btn" id="graphicClear">Очистити</button><button class="btn" id="graphicSave">Зберегти PNG</button></div>
+  <div class="drawing-area"><canvas id="graphicCanvas" width="640" height="400" class="editor-canvas"></canvas></div><div class="notice">Малюй вільно або вибери інструмент фігури. Заливка та текст — наступні покращення.</div></div>
+ </section>
+ <section class="tool-screen" id="playScreen"><div class="panel"><div class="editor-head"><button class="btn" id="stopPlay">■ Зупинити</button><h2>Перегляд гри</h2><span class="pill">Тестовий режим</span></div><div class="drawing-area"><canvas id="playCanvas" width="800" height="450" class="editor-canvas"></canvas></div><div class="notice">Це базовий перегляд сцени. Ігрова логіка та фізика будуть додані в наступних версіях.</div></div></section>
+</section>
+</main>
+</div>
+<div class="modal-backdrop" id="newModal"><div class="modal"><h2>Новий проєкт</h2>
+ <div class="field"><label>Назва проєкту</label><input id="newName" maxlength="40" value="Моя перша гра"></div>
+ <div class="field"><label>Жанр</label><select id="newGenre"><option>Платформер</option><option>Клікер</option><option>Головоломка</option><option>Гонки</option><option>RPG</option><option>Tower Defense</option><option>Інше</option></select></div>
+ <div class="field"><label>Орієнтація екрана</label><select id="newOrientation"><option value="landscape">Landscape</option><option value="portrait">Portrait</option></select></div>
+ <div class="field"><label>Режим сцени</label><select id="newView"><option>Side View</option><option>Top Down</option><option>Isometric</option><option>Grid View</option></select></div>
+ <div class="modal-actions"><button class="btn" id="cancelNew">Скасувати</button><button class="btn primary" id="createProject">Створити</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const DB_NAME='twoDGameStudioDB', STORE='projects';
+let db=null, projects=[], current=null, selected=null, drag=null, pixelErase=false, drawing=false, drawStart=null, playFrame=null;
+const canvas=$('gameCanvas'),ctx=canvas.getContext('2d');
+function uid(){return 'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function toast(msg){const t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.style.display='none',2300)}
+function openDB(){return new Promise((resolve,reject)=>{if(!('indexedDB'in window)){resolve(null);return}const r=indexedDB.open(DB_NAME,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE,{keyPath:'id'});r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+function dbGetAll(){return new Promise(resolve=>{if(!db){resolve([]);return}const r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>resolve(r.result||[]);r.onerror=()=>resolve([])})}
+function dbPut(p){return new Promise((resolve,reject)=>{if(!db){try{localStorage.setItem('2dgs_'+p.id,JSON.stringify(p));resolve();}catch(e){reject(e)}return}const r=db.transaction(STORE,'readwrite').objectStore(STORE).put(p);r.onsuccess=()=>resolve();r.onerror=()=>reject(r.error)})}
+function dbDelete(id){return new Promise(resolve=>{if(!db){localStorage.removeItem('2dgs_'+id);resolve();return}const r=db.transaction(STORE,'readwrite').objectStore(STORE).delete(id);r.onsuccess=()=>resolve();r.onerror=()=>resolve()})}
+function starter(name,genre,orientation,view){const portrait=orientation==='portrait';return{id:uid(),name,genre,orientation,view,width:portrait?450:800,height:portrait?800:450,updated:Date.now(),objects:[
+{id:uid(),type:'rect',name:'Гравець',x:90,y:250,w:42,h:54,color:'#6750a4',rotation:0,visible:true},
+{id:uid(),type:'platform',name:'Земля',x:0,y:390,w:800,h:60,color:'#78a66a',rotation:0,visible:true}
+]}}
+async function init(){try{db=await openDB()}catch(e){db=null}projects=await dbGetAll();if(!projects.length){for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('2dgs_'))try{projects.push(JSON.parse(localStorage.getItem(k)))}catch(e){}}}renderProjects()}
+function renderProjects(){const grid=$('projectGrid');$('projectCount').textContent=projects.length+' проєктів';grid.innerHTML='';if(!projects.length){grid.innerHTML='<div class="empty">Поки немає проєктів.<br>Створи свою першу гру!</div>';return}projects.sort((a,b)=>b.updated-a.updated).forEach(p=>{const card=document.createElement('article');card.className='project-card';const thumb=document.createElement('div');thumb.className='project-thumb';thumb.textContent='🎮';const h=document.createElement('h3');h.textContent=p.name;const meta=document.createElement('div');meta.className='muted';meta.textContent=p.genre+' · '+(p.orientation==='portrait'?'Portrait':'Landscape');const actions=document.createElement('div');actions.className='project-actions';const open=document.createElement('button');open.className='btn primary';open.textContent='Відкрити';open.onclick=()=>openProject(p.id);const del=document.createElement('button');del.className='btn';del.textContent='Видалити';del.onclick=async()=>{if(confirm('Видалити проєкт «'+p.name+'»?')){await dbDelete(p.id);projects=projects.filter(x=>x.id!==p.id);renderProjects()}};actions.append(open,del);card.append(thumb,h,meta,actions);grid.append(card)})}
+function showHome(){ $('home').classList.remove('hidden');$('editor').classList.remove('active');$('homeBtn').style.display='none';current=null}
+function openProject(id){current=projects.find(p=>p.id===id);if(!current)return;selected=null;$('home').classList.add('hidden');$('editor').classList.add('active');$('homeBtn').style.display='inline-block';$('projectTitle').textContent=current.name;$('projectMeta').textContent=current.genre+' · '+current.view;$('sceneWidth').value=current.width;$('sceneHeight').value=current.height;canvas.width=current.width;canvas.height=current.height;$('sceneSize').textContent=current.width+' × '+current.height;document.querySelectorAll('.tool-screen').forEach(x=>x.classList.remove('active'));$('mainEditor').style.display='block';drawScene();renderObjectList();renderInspector()}
+function persistCurrent(){if(!current)return;current.updated=Date.now();const i=projects.findIndex(p=>p.id===current.id);if(i>=0)projects[i]=current;else projects.push(current);return dbPut(current).then(()=>{renderProjects();toast('Проєкт збережено')}).catch(()=>toast('Не вдалося зберегти. Експортуй резервну копію.'))}
+function drawScene(target=ctx){target.clearRect(0,0,canvas.width,canvas.height);target.fillStyle='#ffffff';target.fillRect(0,0,canvas.width,canvas.height);if(!current)return;for(const o of current.objects){if(o.visible===false)continue;target.save();target.translate(o.x+o.w/2,o.y+o.h/2);target.rotate((o.rotation||0)*Math.PI/180);if(o.image){const im=new Image();im.onload=()=>{target.drawImage(im,-o.w/2,-o.h/2,o.w,o.h);if(o.id===selected)selectionOutline(target,o)};im.src=o.image}else{target.fillStyle=o.color||'#6750a4';if(o.type==='circle'){target.beginPath();target.ellipse(0,0,o.w/2,o.h/2,0,0,Math.PI*2);target.fill()}else if(o.type==='text'){target.font=Math.max(14,o.h*.65)+'px system-ui';target.textBaseline='middle';target.textAlign='center';target.fillText(o.text||'Текст',0,0)}else target.fillRect(-o.w/2,-o.h/2,o.w,o.h)}target.restore();if(o.id===selected){target.save();target.translate(o.x+o.w/2,o.y+o.h/2);target.rotate((o.rotation||0)*Math.PI/180);target.strokeStyle='#6750a4';target.lineWidth=2;target.setLineDash([5,3]);target.strokeRect(-o.w/2,-o.h/2,o.w,o.h);target.restore()}}}
+function selectionOutline(){}
+function renderObjectList(){const list=$('objectList');list.innerHTML='';if(!current)return;current.objects.forEach(o=>{const b=document.createElement('button');b.className='object-item'+(o.id===selected?' active':'');const icon=o.type==='circle'?'●':o.type==='text'?'T':'▰';const name=document.createElement('span');name.textContent=icon+' '+o.name;const type=document.createElement('span');type.textContent=o.type;b.append(name,type);b.onclick=()=>selectObject(o.id);list.append(b)})}
+function selectObject(id){selected=id;renderObjectList();renderInspector();drawScene()}
+function renderInspector(){const box=$('inspector'),o=current&&current.objects.find(x=>x.id===selected);box.innerHTML='';if(!o){box.innerHTML='<div class="muted">Вибери об’єкт, щоб змінити його властивості.</div>';return}
+const fields=[['Назва','name','text'],['X','x','number'],['Y','y','number'],['Ширина','w','number'],['Висота','h','number'],['Обертання','rotation','number'],['Колір','color','color']];fields.forEach(([label,key,type])=>{const wrap=document.createElement('div');wrap.className='field';const l=document.createElement('label');l.textContent=label;const input=document.createElement('input');input.type=type;input.value=o[key]??'';input.addEventListener('input',()=>{o[key]=type==='number'?Number(input.value):input.value;drawScene();renderObjectList()});wrap.append(l,input);box.append(wrap)});const vis=document.createElement('label');vis.className='field';const check=document.createElement('input');check.type='checkbox';check.checked=o.visible!==false;check.onchange=()=>{o.visible=check.checked;drawScene()};vis.append(check,document.createTextNode(' Видимий'));box.append(vis);const remove=document.createElement('button');remove.className='btn danger';remove.textContent='Видалити об’єкт';remove.onclick=()=>{current.objects=current.objects.filter(x=>x.id!==o.id);selected=null;renderObjectList();renderInspector();drawScene()};box.append(remove)}
+function addObject(type,extra={}){if(!current)return;const names={rect:'Прямокутник',circle:'Коло',platform:'Платформа',text:'Текст',image:'Спрайт'};const obj={id:uid(),type,name:names[type]||'Об’єкт',x:Math.round(canvas.width*.35),y:Math.round(canvas.height*.3),w:type==='platform'?180:80,h:type==='platform'?28:80,color:type==='platform'?'#78a66a':'#6750a4',rotation:0,visible:true,...extra};current.objects.push(obj);selectObject(obj.id)}
+function pointerPos(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height}}
+function hitTest(x,y){for(let i=current.objects.length-1;i>=0;i--){const o=current.objects[i];if(o.visible===false)continue;if(x>=o.x&&x<=o.x+o.w&&y>=o.y&&y<=o.y+o.h)return o}return null}
+canvas.addEventListener('pointerdown',e=>{if(!current)return;const p=pointerPos(e),o=hitTest(p.x,p.y);if(o){selectObject(o.id);drag={id:o.id,dx:p.x-o.x,dy:p.y-o.y};canvas.setPointerCapture(e.pointerId)}else{selected=null;renderObjectList();renderInspector();drawScene()}});
+canvas.addEventListener('pointermove',e=>{if(!drag||!current)return;const p=pointerPos(e),o=current.objects.find(x=>x.id===drag.id);if(!o)return;o.x=Math.round(p.x-drag.dx);o.y=Math.round(p.y-drag.dy);renderInspector();drawScene()});
+canvas.addEventListener('pointerup',()=>{drag=null});canvas.addEventListener('pointercancel',()=>{drag=null});
+$('newProjectBtn').onclick=()=>$('newModal').classList.add('show');$('cancelNew').onclick=()=>$('newModal').classList.remove('show');
+$('createProject').onclick=async()=>{const p=starter($('newName').value.trim()||'Моя гра',$('newGenre').value,$('newOrientation').value,$('newView').value);if(p.orientation==='portrait'){p.objects[1].x=0;p.objects[1].y=p.height-60;p.objects[1].w=p.width}await dbPut(p);projects.push(p);$('newModal').classList.remove('show');renderProjects();openProject(p.id)};
+$('backBtn').onclick=async()=>{await persistCurrent();showHome()};$('homeBtn').onclick=()=>{if(current)persistCurrent();showHome()};
+document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>addObject(b.dataset.add,b.dataset.add==='text'?{text:'Текст'}:{}));
+$('saveBtn').onclick=persistCurrent;$('clearBtn').onclick=()=>{if(confirm('Очистити всі об’єкти сцени?')){current.objects=[];selected=null;renderObjectList();renderInspector();drawScene()}};
+$('applyScene').onclick=()=>{const w=Math.max(160,Math.min(1920,Number($('sceneWidth').value)||800)),h=Math.max(160,Math.min(1920,Number($('sceneHeight').value)||450));current.width=w;current.height=h;canvas.width=w;canvas.height=h;$('sceneSize').textContent=w+' × '+h;drawScene()};
+$('fitBtn').onclick=()=>{drawScene();toast('Сцену оновлено')};
+$('exportBtn').onclick=()=>{if(!current)return;const blob=new Blob([JSON.stringify(current,null,2)],{type:'application/json'});download(blob,safeName(current.name)+'.2dgs.json')};
+function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function safeName(s){return s.replace(/[^\wа-яА-ЯіІїЇєЄ-]+/g,'_').slice(0,40)||'game'}
+$('imageImport').onclick=()=>$('imageFile').click();$('imageFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>5*1024*1024){toast('Файл завеликий: максимум 5 МБ');return}const data=await new Promise(res=>{const r=new FileReader();r.onload=()=>res(r.result);r.readAsDataURL(f)});const im=new Image();im.onload=()=>addObject('image',{name:f.name,x:80,y:80,w:im.width,h:im.height,image:data});im.src=data;e.target.value=''};
+$('addBackground').onclick=()=>addObject('rect',{name:'Фон',x:0,y:0,w:current.width,h:current.height,color:'#dce9f7'});
+$('pixelTool').onclick=()=>showTool('pixelScreen');$('graphicTool').onclick=()=>showTool('graphicScreen');
+function showTool(id){$('mainEditor').style.display='none';document.querySelectorAll('.tool-screen').forEach(x=>x.classList.remove('active'));$(id).classList.add('active')}
+document.querySelectorAll('[data-return]').forEach(b=>b.onclick=()=>{$('mainEditor').style.display='block';document.querySelectorAll('.tool-screen').forEach(x=>x.classList.remove('active'))});
+function setupDrawing(c,toolGetter,colorGetter){const cctx=c.getContext('2d');let down=false,start=null,snapshot=null;function pos(e){const r=c.getBoundingClientRect();return{x:(e.clientX-r.left)*c.width/r.width,y:(e.clientY-r.top)*c.height/r.height}}c.addEventListener('pointerdown',e=>{down=true;start=pos(e);snapshot=cctx.getImageData(0,0,c.width,c.height);c.setPointerCapture(e.pointerId);if(toolGetter()==='pen'||toolGetter()==='pixel'){cctx.fillStyle=colorGetter();cctx.beginPath();cctx.arc(start.x,start.y,toolGetter()==='pixel'?6:4,0,Math.PI*2);cctx.fill()}});c.addEventListener('pointermove',e=>{if(!down)return;const p=pos(e),tool=toolGetter();if(tool==='pen'){cctx.strokeStyle=colorGetter();cctx.lineWidth=8;cctx.lineCap='round';cctx.beginPath();cctx.moveTo(start.x,start.y);cctx.lineTo(p.x,p.y);cctx.stroke();start=p}else{cctx.putImageData(snapshot,0,0);cctx.strokeStyle=colorGetter();cctx.lineWidth=4;if(tool==='line'){cctx.beginPath();cctx.moveTo(start.x,start.y);cctx.lineTo(p.x,p.y);cctx.stroke()}else if(tool==='rect'){cctx.strokeRect(start.x,start.y,p.x-start.x,p.y-start.y)}else if(tool==='circle'){cctx.beginPath();cctx.ellipse((start.x+p.x)/2,(start.y+p.y)/2,Math.abs(p.x-start.x)/2,Math.abs(p.y-start.y)/2,0,0,Math.PI*2);cctx.stroke()}}});c.addEventListener('pointerup',()=>down=false);c.addEventListener('pointercancel',()=>down=false);return cctx}
+const pixel=$('pixelCanvas'),px=pixel.getContext('2d');let pixelGrid=24;function pixelGridDraw(){px.clearRect(0,0,pixel.width,pixel.height);px.fillStyle='#fff';px.fillRect(0,0,pixel.width,pixel.height);px.strokeStyle='#e7e3eb';px.lineWidth=1;const step=pixel.width/pixelGrid;for(let i=0;i<=pixelGrid;i++){px.beginPath();px.moveTo(i*step,0);px.lineTo(i*step,pixel.height);px.stroke();px.beginPath();px.moveTo(0,i*step);px.lineTo(pixel.width,i*step);px.stroke()}}
+pixelGridDraw();$('pixelSize').onchange=()=>{pixelGrid=Number($('pixelSize').value);pixelGridDraw()};
+function pixelPaint(e){const r=pixel.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*pixel.width/(pixel.width/pixelGrid)),y=Math.floor((e.clientY-r.top)/r.height*pixel.height/(pixel.height/pixelGrid)),step=pixel.width/pixelGrid;px.fillStyle=pixelErase?'#ffffff':$('pixelColor').value;px.fillRect(x*step+1,y*step+1,step-2,step-2)}
+let pdown=false;pixel.addEventListener('pointerdown',e=>{pdown=true;pixel.setPointerCapture(e.pointerId);pixelPaint(e)});pixel.addEventListener('pointermove',e=>{if(pdown)pixelPaint(e)});pixel.addEventListener('pointerup',()=>pdown=false);pixel.addEventListener('pointercancel',()=>pdown=false);
+$('pixelErase').onclick=()=>{pixelErase=!pixelErase;$('pixelErase').textContent=pixelErase?'Гумка: увімкнена':'Гумка'};$('pixelClear').onclick=pixelGridDraw;$('pixelSave').onclick=()=>pixel.toBlob(b=>download(b,'pixel-art.png'));
+function cleanCanvasData(c){const out=document.createElement('canvas');out.width=c.width;out.height=c.height;out.getContext('2d').drawImage(c,0,0);return out.toDataURL('image/png')}
+$('pixelAdd').onclick=()=>{const data=cleanCanvasData(pixel);addObject('image',{name:'Pixel Art',image:data,w:128,h:128});$('mainEditor').style.display='block';document.querySelectorAll('.tool-screen').forEach(x=>x.classList.remove('active'))};
+const graphic=$('graphicCanvas');setupDrawing(graphic,()=>$('graphicToolSelect').value,()=>$('graphicColor').value);
+$('graphicClear').onclick=()=>graphic.getContext('2d').clearRect(0,0,graphic.width,graphic.height);$('graphicSave').onclick=()=>graphic.toBlob(b=>download(b,'graphic.png'));
+$('graphicAdd').onclick=()=>{addObject('image',{name:'Малюнок',image:cleanCanvasData(graphic),w:240,h:150});$('mainEditor').style.display='block';document.querySelectorAll('.tool-screen').forEach(x=>x.classList.remove('active'))};
+$('playBtn').onclick=()=>{drawPlay();showTool('playScreen')};$('stopPlay').onclick=()=>{$('mainEditor').style.display='block';document.querySelectorAll('.tool-screen').forEach(x=>x.classList.remove('active'))};
+function drawPlay(){const pc=$('playCanvas'),pctx=pc.getContext('2d');pc.width=current.width;pc.height=current.height;pctx.fillStyle='#fff';pctx.fillRect(0,0,pc.width,pc.height);current.objects.forEach(o=>{if(o.visible===false)return;pctx.save();pctx.translate(o.x+o.w/2,o.y+o.h/2);pctx.rotate((o.rotation||0)*Math.PI/180);if(o.image){const im=new Image();im.onload=()=>pctx.drawImage(im,-o.w/2,-o.h/2,o.w,o.h);im.src=o.image}else{pctx.fillStyle=o.color||'#6750a4';if(o.type==='circle'){pctx.beginPath();pctx.ellipse(0,0,o.w/2,o.h/2,0,0,Math.PI*2);pctx.fill()}else if(o.type==='text'){pctx.font='28px system-ui';pctx.fillText(o.text||'Текст',-o.w/2,0)}else pctx.fillRect(-o.w/2,-o.h/2,o.w,o.h)}pctx.restore()})}
+$('homeBtn').onclick=()=>{if(current)persistCurrent();showHome()};
+window.addEventListener('beforeunload',()=>{if(current){try{localStorage.setItem('2dgs_backup_'+current.id,JSON.stringify(current))}catch(e){}}});
+init();
+})();
+</script>
+</body>
+</html>
