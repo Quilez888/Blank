@@ -4,161 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#6750a4">
-<title>2D Game Studio</title>
+<title>Pixora</title>
 <link rel="icon" href="data:,">
-<style>
-:root{
-  --bg:#fef7ff; --surface:#f3edf7; --surface2:#e9e3ee; --text:#1d1b20; --muted:#55515c;
-  --primary:#6750a4; --on-primary:#fff; --tonal:#e8def8; --on-tonal:#1d192b;
-  --outline:#cac4d0; --danger:#b3261e; --stage:#ddd8e3;
-  color-scheme:light;
-}
-@media (prefers-color-scheme:dark){
-  :root{
-    --bg:#141218; --surface:#211f26; --surface2:#2b2930; --text:#e6e0e9; --muted:#cac4d0;
-    --primary:#d0bcff; --on-primary:#381e72; --tonal:#4a4458; --on-tonal:#e8def8;
-    --outline:#49454f; --danger:#f2b8b5; --stage:#0f0d13;
-    color-scheme:dark;
-  }
-}
-*{box-sizing:border-box}
-html,body{margin:0;height:100%;overflow:hidden}
-body{background:var(--bg);color:var(--text);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-[hidden]{display:none!important}
-button,input,select{font:inherit;color:inherit}
-button{
-  border:0;border-radius:999px;background:var(--tonal);color:var(--on-tonal);
-  min-height:44px;padding:8px 16px;cursor:pointer;white-space:nowrap;touch-action:manipulation;
-}
-button:hover{filter:brightness(1.07)}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--primary);outline-offset:1px}
-button.primary,button[aria-pressed="true"]{background:var(--primary);color:var(--on-primary)}
-button.danger{color:var(--danger)}
-input,select{
-  width:100%;min-width:0;min-height:44px;padding:8px 12px;border:1px solid var(--outline);
-  border-radius:12px;background:var(--bg);font-size:16px;
-}
-input[type=color]{width:48px;padding:4px;flex:none}
-input[type=checkbox]{width:24px;min-height:24px;accent-color:var(--primary)}
-input[type=range]{padding:0;border:0;background:transparent;accent-color:var(--primary)}
-label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
-h1{font-size:26px;margin:0}
-h2{font-size:19px;margin:0 0 12px}
-.screen{height:100vh;height:100dvh;display:flex;flex-direction:column;
-  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-
-/* Головна */
-#home{overflow-y:auto}
-.home-inner{width:100%;max-width:960px;margin:0 auto;padding:24px 16px}
-.home-actions{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 24px}
-#projects{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr))}
-.card{background:var(--surface);border-radius:24px;padding:16px;min-width:0}
-.card h3{margin:0 0 4px;font-size:18px;overflow-wrap:anywhere}
-.card p{margin:0 0 12px;color:var(--muted);font-size:13px}
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.empty{color:var(--muted);background:var(--surface);border-radius:24px;padding:32px 16px;text-align:center;grid-column:1/-1}
-.note{color:var(--muted);font-size:13px;margin-top:24px}
-.warn{background:var(--surface2);border:1px solid var(--danger);color:var(--danger);border-radius:16px;padding:12px;margin-bottom:12px}
-
-/* Редактор */
-.topbar{display:flex;gap:8px;align-items:center;padding:8px;background:var(--surface)}
-.title{flex:1;min-width:0}
-.title b,.title small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.title small{color:var(--muted)}
-.actions{display:flex;gap:8px;overflow-x:auto;padding:8px;background:var(--surface);flex:none}
-.actions button{flex:none}
-.workspace{flex:1;min-height:0;display:flex;flex-direction:column}
-.stage{flex:1;min-height:0;min-width:0;position:relative;background:var(--stage);overflow:hidden}
-#scene{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
-#inspector{background:var(--surface);padding:12px;overflow-y:auto;max-height:40%;flex:none;border-radius:24px 24px 0 0}
-.fields{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-.wide{grid-column:1/-1}
-.check{flex-direction:row;align-items:center;gap:8px;min-height:44px;grid-column:span 2}
-#inspector .insp-actions{margin-top:8px;justify-content:space-between}
-.hint{display:none}
-
-@media (min-width:860px){
-  .editor-body{flex:1;min-height:0;display:grid;grid-template-columns:200px 1fr}
-  .editor-body .actions{flex-direction:column;overflow-y:auto;overflow-x:hidden;padding:12px}
-  .workspace{flex-direction:row}
-  #inspector{width:300px;max-height:none;border-radius:0}
-  .fields{grid-template-columns:1fr 1fr}
-  .check{grid-column:1/-1}
-  .hint{display:block;color:var(--muted)}
-}
-@media (max-width:859px){
-  .editor-body{flex:1;min-height:0;display:flex;flex-direction:column}
-  .editor-body .actions{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;overflow:visible}
-  .editor-body .actions button{padding:6px 4px;font-size:14px;min-width:0}
-}
-/* Телефон боком: інструменти зліва, інспектор справа, сцена посередині */
-@media (max-width:999px) and (max-height:500px) and (orientation:landscape){
-  .topbar{padding:4px 8px}
-  .editor-body{flex-direction:row;display:flex;flex:1;min-height:0}
-  .editor-body .actions{display:flex;flex-direction:column;width:136px;overflow-y:auto;padding:6px;flex:none}
-  .editor-body .actions .hint{display:none}
-  .workspace{flex-direction:row;min-width:0}
-  #inspector{width:220px;max-height:none;border-radius:0;padding:8px}
-  .fields{grid-template-columns:1fr 1fr}
-  .check{grid-column:1/-1}
-}
-
-/* Редактори ресурсів */
-dialog{border:0;border-radius:28px;background:var(--surface);color:var(--text);padding:20px;width:min(420px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
-dialog::backdrop{background:rgba(0,0,0,.5)}
-dialog form{display:flex;flex-direction:column;gap:12px}
-dialog .end{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
-dialog.full{width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:100dvh;margin:0;border-radius:0;padding:0}
-dialog.full[open]{display:flex;flex-direction:column}
-.tools{display:flex;flex-wrap:wrap;gap:6px;padding:8px;align-items:center;flex:none}
-.tools>*{flex:none}
-.tools input:not([type=color]){width:150px}
-.paint-area{flex:1;min-height:0;position:relative;background:var(--stage)}
-.paint-area canvas{
-  position:absolute;touch-action:none;image-rendering:pixelated;
-  background:repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/16px 16px;
-}
-#pixelCanvas{image-rendering:pixelated}
-#graphicCanvas{image-rendering:auto}
-
-/* Редактори ресурсів на телефоні боком: інструменти зліва, полотно на всю висоту */
-@media (max-height:500px) and (orientation:landscape){
-  dialog.full:not(#gameDialog)[open]{display:grid;grid-template-columns:230px minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr)}
-  dialog.full .topbar{grid-column:1/-1;padding:4px 8px}
-  dialog.full .tools{grid-column:1;align-content:start;overflow-y:auto;min-height:0}
-  dialog.full .tools:last-of-type{grid-row:span 2}
-  dialog.full .tools button{padding:6px 10px;min-height:40px}
-  dialog.full .paint-area{grid-column:2;grid-row:2/4}
-}
-
-.logic-title{margin:14px 0 8px;font-size:16px}
-.rule{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--surface2);border-radius:16px;padding:8px;margin-bottom:8px}
-.rule .wide,.rule button{grid-column:1/-1}
-.picker{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#gameCanvas{image-rendering:pixelated;touch-action:none;background:none}
-#gameOver{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:rgba(0,0,0,.65);color:#fff;font:700 28px monospace;text-align:center;padding:16px}
-#pad{display:flex;justify-content:space-between;align-items:flex-end;padding:10px 16px;gap:12px;flex:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-#pad button{touch-action:none;font-size:20px;min-width:56px;min-height:56px;padding:4px}
-.dpad{display:grid;grid-template-columns:repeat(3,56px);grid-template-areas:". up ." "left down right";gap:6px}
-[data-key=up]{grid-area:up}[data-key=left]{grid-area:left}[data-key=down]{grid-area:down}[data-key=right]{grid-area:right}
-#pad .jump{width:96px;height:96px;border-radius:50%;font-size:14px;margin-left:auto}
-@media (max-height:500px) and (orientation:landscape){
-  #gameDialog{position:fixed}
-  #pad{position:absolute;left:0;right:0;bottom:0;pointer-events:none;opacity:.8}
-  #pad button{pointer-events:auto}
-}
-
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--text);color:var(--bg);
-  padding:10px 18px;border-radius:14px;max-width:calc(100% - 32px);z-index:10;pointer-events:none;width:max-content;
-  margin:0;border:0;top:auto;right:auto}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <noscript>Для роботи студії потрібен увімкнений JavaScript.</noscript>
 
 <main id="home" class="screen">
   <div class="home-inner">
-    <h1>2D Game Studio</h1>
+    <h1>Pixora</h1>
+    <div data-slot="home-banner" hidden></div>
     <div class="home-actions">
       <button class="primary" id="newBtn">＋ Створити проєкт</button>
       <button id="importBtn">Імпорт із файлу</button>
@@ -175,14 +31,16 @@ dialog.full[open]{display:flex;flex-direction:column}
   <header class="topbar">
     <button id="backBtn" aria-label="До списку проєктів">←</button>
     <div class="title"><b id="projName"></b><small id="saveState" role="status"></small></div>
-    <button id="saveBtn">Зберегти</button>
-    <button id="exportBtn">Експорт</button>
+    <button id="saveBtn" aria-label="Зберегти">💾<span class="long"> Зберегти</span></button>
+    <button id="exportBtn" aria-label="Експорт проєкту">⬇<span class="long"> Експорт</span></button>
+    <button id="shareBtn">📤 Гра</button>
   </header>
   <div class="editor-body">
     <nav class="actions" aria-label="Інструменти сцени">
       <button id="addOpen">＋ Обʼєкт</button>
       <button id="playBtn" class="primary">▶ Грати</button>
       <button id="settingsOpen">⚙ Гра</button>
+      <button id="undoBtn" disabled>↶ Відмінити</button>
       <button id="pixelOpen" >▦ Pixel Art</button>
       <button id="graphicOpen" >🖌 Graphic</button>
       <small class="hint">Delete — видалити вибране. Esc — зняти виділення.</small>
@@ -200,10 +58,18 @@ dialog.full[open]{display:flex;flex-direction:column}
           <label>Висота<input data-prop="h" type="number" min="4" step="any"></label>
           <label class="check"><input data-prop="visible" type="checkbox">Видимий</label>
           <label class="check"><input data-prop="solid" type="checkbox">Твердий (не пройти)</label>
+          <label class="wide">Поводиться як<select id="behave"></select></label>
           <label class="wide">Вигляд<select id="skin"></select></label>
-          <label data-for="player enemy">Швидкість<input data-prop="speed" type="number" min="0" step="any"></label>
-          <label data-for="player">Стрибок<input data-prop="jump" type="number" min="0" step="any"></label>
-          <label data-for="enemy">Патруль, px<input data-prop="range" type="number" min="0" step="any"></label>
+          <label data-need="speed">Швидкість<input data-prop="speed" type="number" min="0" step="any"></label>
+          <label data-need="jump">Стрибок<input data-prop="jump" type="number" min="0" step="any"></label>
+          <label data-need="move" class="wide">Рух<select data-prop="move">
+            <option value="none">Стоїть</option><option value="patrol">Туди-сюди</option><option value="chase">Женеться за гравцем</option>
+            <option value="down">Падає згори</option><option value="path">Йде по точках маршруту</option></select></label>
+          <label data-need="range">Відстань руху / дії<input data-prop="range" type="number" min="0" step="any"></label>
+          <label data-need="hp">Міцність<input data-prop="hp" type="number" min="1" step="1"></label>
+          <label data-need="interval">Пауза, с<input data-prop="interval" type="number" min="0.2" step="any"></label>
+          <label data-need="count">Скільки ворогів<input data-prop="count" type="number" min="1" step="1"></label>
+          <label class="check" data-need="shoot"><input data-prop="shoot" type="checkbox">Вміє стріляти</label>
         </div>
         <h2 class="logic-title">Логіка</h2>
         <div id="rules"></div>
@@ -221,9 +87,12 @@ dialog.full[open]{display:flex;flex-direction:column}
   <form method="dialog" id="newForm">
     <h2>Новий проєкт</h2>
     <label>Шаблон<select name="template">
-      <option value="">Порожній проєкт</option><option value="platformer">Платформер</option>
+      <option value="">Порожній проєкт</option><option value="world">🌍 Світ (пісочниця)</option><option value="platformer">Платформер</option>
       <option value="clicker">Клікер</option><option value="adventure">Пригода з ключем</option><option value="maze">Лабіринт</option>
+      <option value="racing">Гонки</option><option value="shooter">Космічний тир</option><option value="survival">Метеоритний дощ</option>
+      <option value="rpg">RPG: лицар і монстри</option><option value="boxes">Головоломка з ящиками</option><option value="defense">Оборона бази</option>
     </select></label>
+    <label id="viewField" hidden>Вигляд світу<select name="view"><option value="side">Збоку</option><option value="top">Зверху + від першої особи</option></select></label>
     <label>Назва<input name="name" required maxlength="60" autocomplete="off"></label>
     <label>Жанр<select name="genre">
       <option>Платформер</option><option>Аркада</option><option>Пригоди</option><option>RPG</option>
@@ -251,10 +120,67 @@ dialog.full[open]{display:flex;flex-direction:column}
   </form>
 </dialog>
 
+<dialog id="worldDialog" class="full">
+  <header class="topbar">
+    <button data-close aria-label="Вийти зі світу">←</button>
+    <div class="title"><b id="worldTitle"></b><small id="worldHelp"></small></div>
+    <button id="viewBtn">👁 Від першої особи</button>
+  </header>
+  <div class="paint-area"><canvas id="worldCanvas" aria-label="Світ"></canvas></div>
+  <div id="hotbar" role="toolbar" aria-label="Інвентар"></div>
+  <div id="wpad">
+    <div class="dpad">
+      <button data-w="up" aria-label="Вгору">▲</button>
+      <button data-w="left" aria-label="Ліворуч">◀</button>
+      <button data-w="down" aria-label="Вниз">▼</button>
+      <button data-w="right" aria-label="Праворуч">▶</button>
+    </div>
+    <div class="round">
+      <button id="modeBtn">⛏ Копати</button>
+      <button data-w="act" class="act">Дія</button>
+      <button data-w="jump" class="act">Стрибок</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="customDialog">
+  <form method="dialog" id="customForm">
+    <h2 id="customTitle">Мій обʼєкт</h2>
+    <label>Назва<input id="cName" maxlength="40" autocomplete="off"></label>
+    <label>Поводиться як<select id="cType"></select></label>
+    <label id="cTextField">Напис<input id="cText" maxlength="40"></label>
+    <label>Вигляд<select id="cLook"></select></label>
+    <div id="cDraw">
+      <canvas id="cCanvas" width="16" height="16" aria-label="Намалюй свій обʼєкт"></canvas>
+      <div class="row">
+        <input type="color" id="cColor" value="#d4493f" aria-label="Колір">
+        <button type="button" id="cErase" aria-pressed="false">Гумка</button>
+        <button type="button" id="cUndo">↶ Відмінити</button>
+        <button type="button" id="cClear" class="danger">Очистити</button>
+      </div>
+    </div>
+    <div class="row">
+      <label class="half">Ширина<input id="cW" type="number" min="8" max="640"></label>
+      <label class="half">Висота<input id="cH" type="number" min="8" max="640"></label>
+    </div>
+    <label class="check"><input id="cSolid" type="checkbox">Твердий (не пройти)</label>
+    <h2 class="logic-title">Логіка</h2>
+    <div id="cRules"></div>
+    <button type="button" id="cAddRule">＋ Правило</button>
+    <div class="end"><button type="button" data-close>Скасувати</button><button type="button" class="primary" id="cSave">Зберегти</button></div>
+  </form>
+</dialog>
+
 <dialog id="settingsDialog">
   <form method="dialog">
     <h2>Налаштування гри</h2>
-    <label>Перемога, коли очок (0 — вимкнено)<input id="winScore" type="number" min="0" step="1"></label>
+    <label>Як перемогти<select id="goalType"></select></label>
+    <label id="goalValueField"><span id="goalValueName"></span><input id="goalValue" type="number" min="1" step="1"></label>
+    <label>Життів<input id="lives" type="number" min="1" max="99" step="1"></label>
+    <label>Ліміт часу, с (0 — без ліміту)<input id="timeLimit" type="number" min="0" step="1"></label>
+    <label class="check"><input id="showScore" type="checkbox">Показувати лічильник</label>
+    <label>Назва лічильника<input id="scoreName" maxlength="20"></label>
+    <label>Стартове значення<input id="startScore" type="number" min="0" step="1"></label>
     <div class="end"><button class="primary">Готово</button></div>
   </form>
 </dialog>
@@ -263,11 +189,12 @@ dialog.full[open]{display:flex;flex-direction:column}
   <header class="topbar">
     <button data-close aria-label="Вийти з гри">←</button>
     <div class="title"><b id="gameTitle"></b><small id="gameHelp"></small></div>
+    <button id="soundBtn" aria-label="Звук">🔊</button>
     <button id="restartBtn">↻ Заново</button>
   </header>
   <div class="paint-area">
     <canvas id="gameCanvas" aria-label="Гра"></canvas>
-    <div id="gameOver" hidden><b></b><button class="primary" id="againBtn">Ще раз</button></div>
+    <div id="gameOver" hidden><b></b><span id="result"></span><div data-slot="game-over" hidden></div><button class="primary" id="againBtn">Ще раз</button></div>
   </div>
   <div id="pad">
     <div class="dpad">
@@ -276,7 +203,7 @@ dialog.full[open]{display:flex;flex-direction:column}
       <button data-key="down" aria-label="Вниз">▼</button>
       <button data-key="right" aria-label="Праворуч">▶</button>
     </div>
-    <button data-key="jump" class="jump">Стрибок</button>
+    <div class="round"><button data-key="fire" class="jump">Дія</button><button data-key="jump" class="jump">Стрибок</button></div>
   </div>
 </dialog>
 
@@ -291,6 +218,7 @@ dialog.full[open]{display:flex;flex-direction:column}
     <button data-ptool="draw" aria-pressed="true">✏️ Малювати</button>
     <button data-ptool="erase" aria-pressed="false">Стерти</button>
     <input type="color" id="pixelColor" value="#6750a4" aria-label="Колір">
+    <button id="pixelUndo">↶ Відмінити</button>
     <button id="pixelClear" class="danger">Очистити</button>
   </div>
   <div class="paint-area"><canvas id="pixelCanvas"></canvas></div>
@@ -315,6 +243,7 @@ dialog.full[open]{display:flex;flex-direction:column}
     <input type="color" id="graphicColor" value="#6750a4" aria-label="Колір">
     <label>Товщина / розмір<input type="range" id="graphicSize" min="1" max="60" value="8"></label>
     <input id="graphicText" placeholder="Текст для вставки" maxlength="100" aria-label="Текст для вставки" hidden>
+    <button id="graphicUndo">↶ Відмінити</button>
     <button id="graphicClear" class="danger">Очистити</button>
   </div>
   <div class="paint-area"><canvas id="graphicCanvas"></canvas></div>
@@ -322,1468 +251,13 @@ dialog.full[open]{display:flex;flex-direction:column}
 
 <div id="toast" role="status" popover="manual" hidden></div>
 
-<script>
-"use strict";
-
-/* ---------- Утиліти ---------- */
-const $ = s => document.querySelector(s);
-const $$ = s => [...document.querySelectorAll(s)];
-const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 9);
-const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-const round = v => Math.round(v * 100) / 100;
-
-let toastTimer;
-function toast(message) {
-  const el = $('#toast');
-  el.textContent = message;
-  el.hidden = false;
-  // popover піднімає повідомлення над відкритими діалогами
-  if (el.showPopover) { if (el.matches(':popover-open')) el.hidePopover(); el.showPopover(); }
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => {
-    if (el.hidePopover && el.matches(':popover-open')) el.hidePopover();
-    el.hidden = true;
-  }, 2800);
-}
-
-function ask(title, text, yesLabel) {
-  const d = $('#confirmDialog');
-  $('#confirmTitle').textContent = title;
-  $('#confirmText').textContent = text;
-  $('#confirmYes').textContent = yesLabel;
-  d.returnValue = '';
-  d.showModal();
-  return new Promise(res => d.addEventListener('close', () => res(d.returnValue === 'yes'), { once: true }));
-}
-
-function download(url, filename) {
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
-  document.body.append(a);
-  a.click();
-  a.remove();
-}
-const fileName = s => (s.replace(/[\\/:*?"<>|]+/g, '').trim() || 'project').slice(0, 50);
-
-/* ---------- Сховище (IndexedDB) ---------- */
-const Store = {
-  db: null,
-  open() {
-    return new Promise((resolve, reject) => {
-      const req = indexedDB.open('2d-game-studio', 1);
-      req.onupgradeneeded = () => req.result.createObjectStore('projects', { keyPath: 'id' });
-      req.onsuccess = () => { this.db = req.result; resolve(); };
-      req.onerror = () => reject(req.error);
-    });
-  },
-  run(mode, action) {
-    return new Promise((resolve, reject) => {
-      if (!this.db) return reject(new Error('Сховище недоступне'));
-      const tx = this.db.transaction('projects', mode);
-      const req = action(tx.objectStore('projects'));
-      tx.oncomplete = () => resolve(req.result);
-      tx.onerror = tx.onabort = () => reject(tx.error);
-    });
-  },
-  all() { return this.run('readonly', s => s.getAll()); },
-  put(p) { return this.run('readwrite', s => s.put(p)); },
-  remove(id) { return this.run('readwrite', s => s.delete(id)); }
-};
-
-/* ---------- Типи обʼєктів і логіка ---------- */
-const rule = (when, act, extra = {}) => ({ when, do: act, value: 1, cost: 10, at: 10, text: '', target: 'self', ...extra });
-/* назва, ширина, висота, стандартні властивості */
-const TYPES = {
-  rect: ['Прямокутник', 80, 80], circle: ['Коло', 80, 80], platform: ['Платформа', 160, 32, { solid: true }],
-  text: ['Текст', 160, 40, { text: 'Привіт!' }], image: ['Спрайт', 128, 128],
-  player: ['Гравець', 32, 32, { speed: 160, jump: 520 }],
-  coin: ['Монета', 24, 24, { rules: [rule('touch', 'score'), rule('touch', 'remove')] }],
-  enemy: ['Ворог', 32, 32, { speed: 60, range: 80, rules: [rule('touch', 'lose')] }],
-  spike: ['Шипи', 40, 24, { rules: [rule('touch', 'lose')] }],
-  flag: ['Фініш', 32, 48, { rules: [rule('touch', 'win')] }],
-  spring: ['Трамплін', 40, 20, { rules: [rule('touch', 'bounce', { value: 750 })] }],
-  key: ['Ключ', 32, 20, { rules: [rule('touch', 'remove', { target: 'type:door' }), rule('touch', 'remove')] }],
-  door: ['Двері', 32, 80, { solid: true }],
-  button: ['Кнопка', 120, 120, { text: 'ТИСНИ', rules: [rule('click', 'score')] }],
-  upgrade: ['Покращення', 220, 48, { text: 'Сила +1', rules: [rule('click', 'buyPower')] }]
-};
-const WHEN = { touch: 'Гравець торкнувся', click: 'Натиснули на обʼєкт', score: 'Набрано очок' };
-const ACTIONS = {
-  score: 'Додати очки', remove: 'Прибрати обʼєкт', show: 'Показати обʼєкт', hide: 'Сховати обʼєкт',
-  message: 'Показати повідомлення', bounce: 'Підкинути гравця', buyPower: 'Купити силу кліку',
-  buyAuto: 'Купити авто-дохід', win: 'Перемога', lose: 'Поразка'
-};
-
-/* доповнює обʼєкт (зокрема зі старих проєктів) відсутніми властивостями */
-function normalize(o) {
-  const defaults = structuredClone(TYPES[o.type][3] || {});
-  for (const [k, v] of Object.entries({ solid: false, rules: [], ...defaults })) if (o[k] === undefined) o[k] = v;
-  return o;
-}
-
-/* ---------- Піксельна графіка ---------- */
-const PALETTE = {
-  k: '#3b2230', w: '#fff6dd', y: '#ffd34e', o: '#e2872b', d: '#a9561f', r: '#d4493f', R: '#8f2a33',
-  g: '#6fbf4a', G: '#3d8a3a', L: '#b5e36b', b: '#4a86c8', B: '#2f5590', s: '#f4bd8a', S: '#d28a62',
-  n: '#b3743c', N: '#7c4a2a', t: '#d9a05b', h: '#f0cf6a', l: '#c3c2cf', m: '#85849c'
-};
-const ART = {
-  player: [
-    '......kkkk......', '....kkhhhhkk....', '...khhhhhhhhk...', '...krrrrrrrrk...', '.kkhhhhhhhhhhkk.', '..kNssssssssNk..',
-    '..kNskssssksNk..', '..kksSssssSskk..', '....kssssssk....', '...krbrrrrbrk...', '..kSrbbbbbbrSk..', '..kskbbbbbbksk..',
-    '...kkbbkkbbkk...', '....kBBkkBBk....', '...kNNNkkNNNk...', '...kkkk..kkkk...'],
-  coin: [
-    '................', '.....kkkkkk.....', '...kkyyyyyykk...', '..kyywwyyyyyok..', '..kywyyyyyyyok..', '.kyywyyooyyyyok.',
-    '.kyyyyoyyoyyyok.', '.kyyyyoyyoyyyok.', '.kyyyyoyyoyyyok.', '.kyyyyoyyoyyyok.', '.kyyyyyooyyyook.', '..kyyyyyyyyyok..',
-    '..kooyyyyyoodk..', '...kkooooookk...', '.....kkkkkk.....', '................'],
-  enemy: [
-    '................', '................', '......kkkk......', '....kkLLggkk....', '...kLLgggggGk...', '..kLwgggggggGk..',
-    '..kLgggggggggk..', '.kggwkgggwkgGGk.', '.kggkkgggkkggGk.', '.kgggggggggggGk.', 'kggggGkkkGgggGGk', 'kgggggGGGggggGGk',
-    'kGggggggggggGGGk', 'kGGGggggggGGGGGk', '.kkGGGGGGGGGGkk.', '...kkkkkkkkkk...'],
-  spike: [
-    '................', '................', '................', '................', '...k.......k....', '..kwk.....kwk...',
-    '..klk..k..klk...', '.kwlmk.k.kwlmk..', '.kwlmkkwkkwlmk..', 'kwllmmklkwllmmk.', 'kwllmmwlmwllmmk.', 'kwllmwllmmllmmk.',
-    'kwllmwllmmllmmk.', 'kkkkkkkkkkkkkkkk', 'kNnnnnNnnnnNnnnk', 'kkkkkkkkkkkkkkkk'],
-  flag: [
-    '..kk............', '.kyyk...........', '.kyykkkkkk......', '..kkrrrrrrkkk...', '..Nkrrwrrrrrrkk.', '..Nkrwwwrrrrrrrk',
-    '..Nkrrwrrrrrrkk.', '..NkRRRRRRRkk...', '..Nkkkkkkkk.....', '..Nk............', '..Nk............', '..Nk............',
-    '..Nk............', '..Nk..G.........', '.GNkGGLG........', 'GGGGGGGGG.......'],
-  spring: [
-    '................', '................', '................', '.kkkkkkkkkkkkkk.', 'krrwrrrrrrrrrrrk', 'krrrrrrrrrrrrRRk',
-    '.kkkkkkkkkkkkkk.', '...kllllllllk...', '....kkkkmmkk....', '...kkmmkkkk.....', '...kllllllllk...', '....kkkkmmkk....',
-    '...kkmmkkkk.....', '.kkkkkkkkkkkkkk.', 'kttnnnnnnnnnnNNk', '.kkkkkkkkkkkkkk.'],
-  key: [
-    '................', '................', '................', '..kkkk..........', '.kyyyyk.........', 'kyykkyyk........',
-    'kyk..kyykkkkkkk.', 'kyk..kyyyyyyyyok', 'kyykkyyokkokkook', '.kyyyok..kyk.kok', '..kkkk...kkk..k.', '................',
-    '................', '................', '................', '................'],
-  door: [
-    '....kkkkkkkk....', '..kkNNNNNNNNkk..', '.kNNttnttnttNNk.', '.kNtnnNnnNnnNNk.', 'kNtnnnNnnNnnnNNk', 'kNtnnnNnnNnnnNNk',
-    'kNmmmmmmmmmmmmNk', 'kNtnnnNnnNnnnNNk', 'kNtnnnNnnNnnnNNk', 'kNtnnnNnnNnykNNk', 'kNtnnnNnnNnkkNNk', 'kNtnnnNnnNnnnNNk',
-    'kNmmmmmmmmmmmmNk', 'kNtnnnNnnNnnnNNk', 'kNtnnnNnnNnnnNNk', 'kkkkkkkkkkkkkkkk'],
-  circle: [
-    '.....kkkkkk.....', '...kkyyyyookk...', '..kyywwooooook..', '.kyywooooooooodk', '.kywoooooooooodk', 'kyyooooooooooodk',
-    'kyoooooooooooodk', 'kooooooooooooodk', 'kooooooooooooddk', 'kooooooooooooddk', 'kooooooooooodddk', '.koooooooooodddk',
-    '.kdooooooooddddk', '..kddooooddddk..', '...kkddddddkk...', '.....kkkkkk.....'],
-  platform: [
-    'LgLLgLgLLLgLgLLg', 'gggggLggggggLggg', 'ggGggggggGgggggG', 'GGGgGGGGGGGgGGGG', 'kGkkGGkkGkkkGkGk', 'nnnknnnnnknnnnnn',
-    'ntnnnnnnnnnnNnnn', 'nnnnnnNnnnnnnnnn', 'nnnnnnnnnnntnnnn', 'nnNnnnnnnnnnnnnn', 'nnnnnnntnnnnnnNn', 'nnnnnnnnnnnnnnnn',
-    'tnnnnnnnnNnnnnnn', 'nnnnNnnnnnnnnnnn', 'nnnnnnnnnnnnntnn', 'NNNNNNNNNNNNNNNN'],
-  rect: [
-    'kkkkkkkkkkkkkkkk', 'kllllllmklllllmk', 'klllllmmkllllmmk', 'klllllmmkllllmmk', 'kmmmmmmmkmmmmmmk', 'kkkkkkkkkkkkkkkk',
-    'kllmklllllllklll', 'klmmkllllllmklll', 'klmmkllllllmklll', 'kmmmkmmmmmmmkmmm', 'kkkkkkkkkkkkkkkk', 'klllllllmkllllmk',
-    'kllllllmmklllmmk', 'kllllllmmklllmmk', 'kmmmmmmmmkmmmmmk', 'kkkkkkkkkkkkkkkk']
-};
-const sprites = {};
-function sprite(type) {
-  if (!sprites[type]) {
-    const c = document.createElement('canvas');
-    c.width = c.height = 16;
-    const ctx = c.getContext('2d');
-    ART[type].forEach((row, y) => [...row.slice(0, 16)].forEach((ch, x) => {
-      if (ch !== '.') { ctx.fillStyle = PALETTE[ch]; ctx.fillRect(x, y, 1, 1); }
-    }));
-    sprites[type] = c;
-  }
-  return sprites[type];
-}
-
-/* заповнює область плитками 32×32 (16×16 пікселів гри) */
-function tiles(ctx, type, x, y, w, h) {
-  ctx.save();
-  ctx.beginPath();
-  ctx.rect(x, y, w, h);
-  ctx.clip();
-  ctx.imageSmoothingEnabled = false;
-  for (let i = 0; i < w; i += 32) for (let j = 0; j < h; j += 32) ctx.drawImage(sprite(type), x + i, y + j, 32, 32);
-  ctx.restore();
-}
-
-/* деревʼяна табличка: темна обвідка, світла дошка, тінь знизу */
-function woodPanel(ctx, x, y, w, h, fill = '#e8b36a', light = '#ffd89a', shade = '#b9773d', px = 2) {
-  const box = (color, bx, by, bw, bh) => { ctx.fillStyle = color; ctx.fillRect(bx, by, bw, bh); };
-  box('#3b2230', x + px, y, w - px * 2, h);
-  box('#3b2230', x, y + px, w, h - px * 2);
-  box('#7c4a2a', x + px, y + px, w - px * 2, h - px * 2);
-  box(fill, x + px * 3, y + px * 3, w - px * 6, h - px * 6);
-  box(light, x + px * 3, y + px * 3, w - px * 6, px);
-  box(shade, x + px * 3, y + h - px * 4, w - px * 6, px);
-}
-
-/* фон малюється один раз для кожного режиму та орієнтації */
-const backgrounds = {};
-function background(mode, w, h) {
-  const key = `${mode}|${w}`;
-  if (backgrounds[key]) return backgrounds[key];
-  const c = document.createElement('canvas');
-  c.width = w / 2;
-  c.height = h / 2;
-  const ctx = c.getContext('2d');
-  const W = c.width, H = c.height;
-  const box = (color, x, y, bw = 1, bh = 1) => { ctx.fillStyle = color; ctx.fillRect(x, y, bw, bh); };
-  let seed = 7;
-  const random = n => (seed = (seed * 16807) % 2147483647) % n;
-  if (mode === 'Side View') {
-    ['#7ec4e8', '#93d0ea', '#aadced', '#c4e8ee', '#dff2e8'].forEach((color, i) => box(color, 0, i * H / 5, W, H / 5 + 1));
-    for (let i = 0; i < 4; i++) {
-      const x = random(W), y = 60 + random(H / 4);
-      box('#fff6dd', x, y, 24, 6); box('#fff6dd', x + 5, y - 4, 12, 4); box('#d9eef0', x, y + 6, 24, 2);
-    }
-    for (const [color, base, height] of [['#8cc9a0', H - 44, 16], ['#63ad6c', H - 30, 12]]) {
-      for (let x = 0; x < W; x += 2) {
-        const y = base - Math.round(Math.sin(x / 29 + height) * height / 2) * 2;
-        box(color, x, y, 2, H - y);
-      }
-    }
-    tiles(ctx, 'platform', 0, H - 20, W, 20);
-  } else {
-    const soil = mode === 'Grid View';
-    box(soil ? '#c99663' : '#7fbb55', 0, 0, W, H);
-    if (soil) {
-      for (let x = 0; x < W; x += 20) for (let y = 0; y < H; y += 20) if ((x + y) / 20 % 2) box('#bd8a58', x, y, 20, 20);
-    }
-    for (let i = 0; i < W * H / 130; i++) {
-      const x = random(W), y = random(H);
-      if (soil) box(random(2) ? '#a9764a' : '#dcae78', x, y, 2, 1);
-      else { box('#5f9e43', x, y, 1, 2); box('#5f9e43', x + 2, y + 1, 1, 1); box('#9ed066', x + 1, y - 1, 1, 2); }
-    }
-    if (!soil) {
-      for (let i = 0; i < W * H / 1800; i++) {
-        const x = random(W), y = random(H), petal = ['#fff6dd', '#ffd34e', '#ef8fa8'][random(3)];
-        box(petal, x - 1, y); box(petal, x + 1, y); box(petal, x, y - 1); box(petal, x, y + 1); box('#e2872b', x, y);
-      }
-    }
-  }
-  return backgrounds[key] = c;
-}
-
-/* ---------- Шаблони ---------- */
-function makeTemplate(key) {
-  const count = {};
-  const add = (type, x, y, extra = {}) => {
-    const [label, w, h] = TYPES[type];
-    count[type] = (count[type] || 0) + 1;
-    return normalize({ id: uid(), type, name: `${label} ${count[type]}`, x, y, w, h, rotation: 0, visible: true, ...extra });
-  };
-  const wall = (x, y, w, h = 40) => add('rect', x, y, { w, h, solid: true });
-  const title = value => add('text', 60, 60, { w: 240, h: 36, text: value });
-  const templates = {
-    platformer: () => ({
-      genre: 'Платформер', mode: 'Side View', winScore: 0,
-      objects: [
-        title('Дійди до прапора!'),
-        add('platform', 110, 530, { w: 96 }), add('platform', 230, 460, { w: 96 }),
-        add('platform', 100, 390, { w: 96 }), add('platform', 220, 320, { w: 128 }),
-        add('coin', 146, 500), add('coin', 266, 430), add('coin', 136, 360),
-        add('enemy', 270, 568, { range: 50, speed: 50 }),
-        add('flag', 300, 272), add('player', 20, 568)
-      ]
-    }),
-    clicker: () => ({
-      genre: 'Клікер', mode: 'Top Down', winScore: 500,
-      objects: [
-        title('Збери 500 монет!'),
-        add('coin', 148, 130, { w: 64, h: 64, rules: [] }),
-        add('button', 100, 230, { w: 160, h: 140, text: 'КОПАТИ' }),
-        add('upgrade', 70, 420, { text: 'Сила +1' }),
-        add('upgrade', 70, 484, { text: 'Авто +1', rules: [rule('click', 'buyAuto', { cost: 25 })] })
-      ]
-    }),
-    adventure: () => ({
-      genre: 'Пригоди', mode: 'Top Down', winScore: 0,
-      objects: [
-        title('Знайди ключ'),
-        wall(0, 300, 148, 48), wall(212, 300, 148, 48),
-        add('door', 148, 300, { w: 64, h: 48 }), add('key', 300, 530),
-        add('coin', 60, 440), add('coin', 180, 440), add('coin', 60, 200),
-        add('enemy', 160, 500, { range: 90 }), add('enemy', 180, 180, { range: 110, speed: 80 }),
-        add('flag', 164, 110), add('player', 30, 570)
-      ]
-    }),
-    maze: () => ({
-      genre: 'Головоломка', mode: 'Grid View', winScore: 0,
-      objects: [
-        wall(0, 480, 280), wall(80, 360, 280), wall(0, 240, 280), wall(80, 120, 280),
-        add('coin', 328, 528), add('coin', 8, 408), add('coin', 328, 288),
-        add('spike', 160, 564), add('spike', 160, 404), add('spike', 200, 324), add('spike', 120, 164),
-        add('flag', 4, 16, { h: 32 }), add('player', 4, 604)
-      ]
-    })
-  };
-  return templates[key] ? { orientation: 'Portrait', ...templates[key]() } : null;
-}
-
-/* ---------- Стан і збереження ---------- */
-let project = null;
-let selectedId = null;
-let dirty = false;
-let saveTimer;
-const images = new Map();
-
-function markDirty() {
-  dirty = true;
-  $('#saveState').textContent = 'Є незбережені зміни…';
-  clearTimeout(saveTimer);
-  saveTimer = setTimeout(save, 500);
-}
-
-async function save() {
-  clearTimeout(saveTimer);
-  if (!project) return true;
-  project.updated = Date.now();
-  const snapshot = structuredClone(project);
-  dirty = false;
-  try {
-    await Store.put(snapshot);
-    if (!dirty) $('#saveState').textContent = 'Збережено ✓';
-    return true;
-  } catch (err) {
-    dirty = true;
-    $('#saveState').textContent = 'Не збережено!';
-    toast('Не вдалося зберегти. Зроби експорт, щоб не втратити роботу.');
-    return false;
-  }
-}
-
-function exportProject(p) {
-  const blob = new Blob([JSON.stringify({ format: '2d-game-studio', version: 1, project: p })], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  download(url, fileName(p.name) + '.2dgs.json');
-  setTimeout(() => URL.revokeObjectURL(url), 10000);
-}
-
-/* Перевірка імпортованих даних: беремо лише відомі поля з правильними типами */
-function parseProject(json) {
-  const data = JSON.parse(json);
-  const src = data && data.project;
-  if (!data || data.format !== '2d-game-studio' || data.version !== 1 || !src || !Array.isArray(src.objects)) {
-    throw new Error('format');
-  }
-  const str = (v, d, n = 200) => typeof v === 'string' ? v.slice(0, n) : d;
-  const num = (v, d) => Number.isFinite(v) ? v : d;
-  const pick = (v, list) => list.includes(v) ? v : list[0];
-  const png = v => typeof v === 'string' && v.startsWith('data:image/png;base64,');
-  const assets = {};
-  for (const [id, a] of Object.entries(src.assets || {})) {
-    if (a && png(a.src)) assets[id] = { src: a.src, pixel: !!a.pixel };
-  }
-  const source = src.objects
-    .filter(o => o && Object.hasOwn(TYPES, o.type))
-    .filter(o => o.type !== 'image' || Object.hasOwn(assets, o.asset));
-  const ids = new Map(source.map(o => [o.id, uid()]));
-  const target = v => ids.get(v) || (v === 'self' || v === 'type:door' ? v : '');
-  const objects = source.map(o => normalize({
-    id: ids.get(o.id), type: o.type, name: str(o.name, 'Обʼєкт', 60),
-    x: num(o.x, 0), y: num(o.y, 0),
-    w: clamp(num(o.w, 80), 4, 10000), h: clamp(num(o.h, 80), 4, 10000),
-    rotation: num(o.rotation, 0), visible: o.visible !== false,
-    ...(typeof o.solid === 'boolean' ? { solid: o.solid } : {}),
-    ...Object.fromEntries(['speed', 'jump', 'range'].filter(k => Number.isFinite(o[k])).map(k => [k, clamp(o[k], 0, 2000)])),
-    ...(Array.isArray(o.rules) ? { rules: o.rules.filter(r => r && WHEN[r.when] && ACTIONS[r.do]).slice(0, 20).map(r => ({
-      when: r.when, do: r.do, value: num(r.value, 1), cost: num(r.cost, 10), at: num(r.at, 10),
-      text: str(r.text, ''), target: target(r.target)
-    })) } : {}),
-    ...(['text', 'button', 'upgrade'].includes(o.type) ? { text: str(o.text, 'Текст') } : {}),
-    ...(Object.hasOwn(assets, o.asset) ? { asset: o.asset } : {})
-  }));
-  const drafts = {};
-  for (const key of ['pixel', 'graphic']) if (src.drafts && png(src.drafts[key])) drafts[key] = src.drafts[key];
-  return {
-    id: uid(), name: str(src.name, 'Імпортований проєкт', 60), genre: str(src.genre, 'Інше', 40),
-    orientation: pick(src.orientation, ['Portrait', 'Landscape']),
-    mode: pick(src.mode, ['Side View', 'Top Down', 'Isometric', 'Grid View']),
-    created: num(src.created, Date.now()), updated: Date.now(), winScore: Math.max(0, num(src.winScore, 0)), objects, assets, drafts
-  };
-}
-
-/* ---------- Головна ---------- */
-function el(tag, text, className) {
-  const node = document.createElement(tag);
-  if (text !== undefined) node.textContent = text;
-  if (className) node.className = className;
-  return node;
-}
-
-async function renderHome() {
-  const box = $('#projects');
-  let list = [];
-  try { list = await Store.all(); }
-  catch (e) { showStorageWarning(); }
-  box.replaceChildren();
-  if (!list.length) {
-    box.append(el('div', 'Поки порожньо. Створи свою першу гру 🎮', 'empty'));
-    return;
-  }
-  list.sort((a, b) => b.updated - a.updated);
-  for (const p of list) {
-    const card = el('article', undefined, 'card');
-    const row = el('div', undefined, 'row');
-    const open = el('button', 'Відкрити', 'primary');
-    const exp = el('button', 'Експорт');
-    const del = el('button', 'Видалити', 'danger');
-    open.onclick = () => openProject(p);
-    exp.onclick = () => exportProject(p);
-    del.onclick = async () => {
-      if (!await ask('Видалити проєкт?', `«${p.name}» буде видалено назавжди.`, 'Видалити')) return;
-      try { await Store.remove(p.id); toast('Проєкт видалено'); }
-      catch (e) { toast('Не вдалося видалити проєкт'); }
-      renderHome();
-    };
-    row.append(open, exp, del);
-    card.append(
-      el('h3', p.name),
-      el('p', `${p.genre} · ${p.orientation} · ${p.mode}`),
-      el('p', `Обʼєктів: ${p.objects.length} · змінено ${new Date(p.updated).toLocaleString('uk-UA')}`),
-      row
-    );
-    box.append(card);
-  }
-}
-
-function showStorageWarning() {
-  const w = $('#storageWarn');
-  w.textContent = 'Браузер не дає доступ до локального сховища (наприклад, приватний режим). Проєкти не збережуться після закриття: обовʼязково роби експорт.';
-  w.hidden = false;
-}
-
-function openProject(p) {
-  project = p;
-  project.objects.forEach(normalize);
-  project.winScore = project.winScore || 0;
-  selectedId = null;
-  dirty = false;
-  images.clear();
-  $('#home').hidden = true;
-  $('#editor').hidden = false;
-  $('#projName').textContent = p.name;
-  $('#saveState').textContent = Store.db ? 'Збережено ✓' : 'Сховище недоступне';
-  syncInspector();
-  Scene.resize();
-}
-
-async function closeProject() {
-  if (dirty && !await save()) {
-    if (!await ask('Вийти без збереження?', 'Останні зміни не вдалося зберегти.', 'Вийти')) return;
-  }
-  clearTimeout(saveTimer);
-  project = null;
-  dirty = false;
-  $('#editor').hidden = true;
-  $('#home').hidden = false;
-  renderHome();
-}
-
-/* ---------- Сцена ---------- */
-const Scene = {
-  canvas: $('#scene'),
-  ctx: $('#scene').getContext('2d'),
-  view: { s: 1, ox: 0, oy: 0, w: 0, h: 0 },
-  drag: null,
-  GRID: 40,
-
-  size() { return project.orientation === 'Portrait' ? { w: 360, h: 640 } : { w: 640, h: 360 }; },
-
-  resize() {
-    if (!project) return;
-    const rect = this.canvas.getBoundingClientRect();
-    const dpr = window.devicePixelRatio || 1;
-    this.canvas.width = Math.max(1, Math.round(rect.width * dpr));
-    this.canvas.height = Math.max(1, Math.round(rect.height * dpr));
-    const world = this.size();
-    const s = Math.max(.05, Math.min((rect.width - 24) / world.w, (rect.height - 24) / world.h));
-    this.view = { s, ox: (rect.width - world.w * s) / 2, oy: (rect.height - world.h * s) / 2, w: rect.width, h: rect.height, dpr };
-    this.draw();
-  },
-
-  draw() {
-    if (!project) return;
-    const { ctx, view } = this;
-    const world = this.size();
-    ctx.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
-    ctx.clearRect(0, 0, view.w, view.h);
-    ctx.save();
-    ctx.translate(view.ox, view.oy);
-    ctx.scale(view.s, view.s);
-    this.drawBackground(world);
-    for (const o of project.objects) this.drawObject(o);
-    const sel = this.selected();
-    if (sel) this.drawSelection(sel);
-    ctx.restore();
-  },
-
-  drawBackground({ w, h }, ctx = this.ctx) {
-    const g = this.GRID;
-    ctx.save();
-    ctx.imageSmoothingEnabled = false;
-    ctx.drawImage(background(project.mode, w, h), 0, 0, w, h);
-    ctx.beginPath();
-    ctx.rect(0, 0, w, h);
-    ctx.clip();
-    /* допоміжна сітка тільки в редакторі; в ізометрії вона є і в грі */
-    if (project.mode === 'Isometric') {
-      ctx.strokeStyle = 'rgba(40,80,30,.35)';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      for (let k = -w; k <= h + w; k += g) {
-        ctx.moveTo(0, k); ctx.lineTo(w, k + w / 2);
-        ctx.moveTo(0, k); ctx.lineTo(w, k - w / 2);
-      }
-      ctx.stroke();
-    } else if (ctx === this.ctx && project.mode !== 'Side View') {
-      ctx.strokeStyle = 'rgba(59,34,48,.14)';
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      for (let x = 0; x <= w; x += g) { ctx.moveTo(x, 0); ctx.lineTo(x, h); }
-      for (let y = 0; y <= h; y += g) { ctx.moveTo(0, y); ctx.lineTo(w, y); }
-      ctx.stroke();
-    }
-    ctx.restore();
-  },
-
-  drawObject(o) {
-    const ctx = this.ctx;
-    ctx.save();
-    ctx.translate(o.x + o.w / 2, o.y + o.h / 2);
-    ctx.rotate(o.rotation * Math.PI / 180);
-    ctx.globalAlpha = o.visible ? 1 : .2;
-    const x = -o.w / 2, y = -o.h / 2;
-    this.paint(ctx, o);
-    if (!o.visible) {
-      ctx.globalAlpha = .7;
-      ctx.setLineDash([6, 4]);
-      ctx.strokeStyle = '#555';
-      ctx.strokeRect(x, y, o.w, o.h);
-    }
-    ctx.restore();
-  },
-
-  paint(ctx, o, text) {
-    const x = -o.w / 2, y = -o.h / 2;
-    const asset = o.asset && project.assets[o.asset];
-    if (asset) {
-      const img = this.image(o.asset, asset);
-      if (img.complete && img.naturalWidth) {
-        ctx.imageSmoothingEnabled = !asset.pixel;
-        ctx.drawImage(img, x, y, o.w, o.h);
-      }
-    } else if (o.type === 'platform' || o.type === 'rect') {
-      tiles(ctx, o.type, x, y, o.w, o.h);
-    } else if (ART[o.type]) {
-      ctx.imageSmoothingEnabled = false;
-      ctx.drawImage(sprite(o.type), x, y, o.w, o.h);
-    } else if (o.type === 'button') {
-      woodPanel(ctx, x, y, o.w, o.h, '#d4493f', '#f27b5c', '#8f2a33', 3);
-    } else if (o.type === 'upgrade') {
-      woodPanel(ctx, x, y, o.w, o.h);
-    }
-    if (o.type === 'text' || o.type === 'button' || o.type === 'upgrade') {
-      const color = o.type === 'upgrade' ? '#3b2230' : '#fff6dd';
-      const size = o.type === 'text' ? o.h * .75 : Math.min(22, o.h * .4);
-      if (text) text(o, size, color);
-      else {
-        ctx.fillStyle = color;
-        ctx.font = `700 ${size}px monospace`;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        if (o.type === 'text') { ctx.fillStyle = '#3b2230'; ctx.fillText(o.text, 2, 2, o.w); ctx.fillStyle = color; }
-        ctx.fillText(o.text, 0, 0, o.w);
-      }
-    }
-  },
-
-  image(id, asset) {
-    let img = images.get(id);
-    if (!img) {
-      img = new Image();
-      img.onload = () => this.draw();
-      img.src = asset.src;
-      images.set(id, img);
-    }
-    return img;
-  },
-
-  corners(o) {
-    const a = o.rotation * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
-    const cx = o.x + o.w / 2, cy = o.y + o.h / 2;
-    return [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([sx, sy]) => {
-      const lx = sx * o.w / 2, ly = sy * o.h / 2;
-      return { sx, sy, x: cx + lx * c - ly * s, y: cy + lx * s + ly * c };
-    });
-  },
-
-  drawSelection(o) {
-    const ctx = this.ctx, px = 1 / this.view.s, pts = this.corners(o);
-    ctx.lineWidth = 2 * px;
-    ctx.strokeStyle = '#d0006f';
-    ctx.beginPath();
-    pts.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
-    ctx.closePath();
-    ctx.stroke();
-    ctx.fillStyle = '#fff';
-    for (const p of pts) {
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, 7 * px, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-    }
-  },
-
-  selected() { return project && project.objects.find(o => o.id === selectedId); },
-
-  point(e) {
-    const r = this.canvas.getBoundingClientRect();
-    return { x: (e.clientX - r.left - this.view.ox) / this.view.s, y: (e.clientY - r.top - this.view.oy) / this.view.s };
-  },
-
-  toLocal(o, p) {
-    const a = -o.rotation * Math.PI / 180, dx = p.x - o.x - o.w / 2, dy = p.y - o.y - o.h / 2;
-    return { x: dx * Math.cos(a) - dy * Math.sin(a), y: dx * Math.sin(a) + dy * Math.cos(a) };
-  },
-
-  hit(p) {
-    const pad = 6 / this.view.s;
-    for (let i = project.objects.length - 1; i >= 0; i--) {
-      const o = project.objects[i], l = this.toLocal(o, p);
-      if (Math.abs(l.x) <= o.w / 2 + pad && Math.abs(l.y) <= o.h / 2 + pad) return o;
-    }
-    return null;
-  },
-
-  down(e) {
-    if (!project || this.drag || !e.isPrimary || e.button > 0) return;
-    if (document.activeElement) document.activeElement.blur();
-    const p = this.point(e);
-    const sel = this.selected();
-    const reach = (e.pointerType === 'mouse' ? 10 : 20) / this.view.s;
-    // на дрібному обʼєкті зони кутів не повинні перекривати середину, інакше його не перетягнути
-    let limit = reach;
-    if (sel) {
-      const l = this.toLocal(sel, p);
-      if (Math.abs(l.x) < sel.w / 2 && Math.abs(l.y) < sel.h / 2) limit = Math.min(reach, Math.min(sel.w, sel.h) / 3);
-    }
-    const corner = sel && this.corners(sel).find(c => Math.hypot(c.x - p.x, c.y - p.y) <= limit);
-    if (corner) {
-      const opposite = this.corners(sel).find(c => c.sx === -corner.sx && c.sy === -corner.sy);
-      this.drag = { type: 'resize', o: sel, corner, opposite };
-    } else {
-      const o = this.hit(p);
-      selectedId = o ? o.id : null;
-      this.drag = { type: o ? 'move' : 'none', o, start: p, x: o && o.x, y: o && o.y };
-    }
-    this.drag.id = e.pointerId;
-    this.drag.from = { x: e.clientX, y: e.clientY };
-    this.drag.moved = false;
-    this.canvas.setPointerCapture(e.pointerId);
-    this.draw();
-  },
-
-  move(e) {
-    const d = this.drag;
-    if (!d || e.pointerId !== d.id || d.type === 'none') return;
-    if (!d.moved && Math.hypot(e.clientX - d.from.x, e.clientY - d.from.y) < 4) return;
-    d.moved = true;
-    const p = this.point(e), o = d.o;
-    if (d.type === 'move') {
-      let x = d.x + p.x - d.start.x, y = d.y + p.y - d.start.y;
-      if (project.mode === 'Grid View') {
-        x = Math.round(x / this.GRID) * this.GRID;
-        y = Math.round(y / this.GRID) * this.GRID;
-      }
-      o.x = round(x);
-      o.y = round(y);
-    } else {
-      this.resizeObject(d, p);
-    }
-    markDirty();
-    syncInspector(false);
-    this.draw();
-  },
-
-  /* Протилежний кут залишається на місці, навіть якщо обʼєкт повернутий */
-  resizeObject({ o, corner, opposite }, p) {
-    const a = o.rotation * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
-    const dx = p.x - opposite.x, dy = p.y - opposite.y;
-    const w = Math.max(8, (dx * c + dy * s) * corner.sx);
-    const h = Math.max(8, (-dx * s + dy * c) * corner.sy);
-    const hx = corner.sx * w / 2, hy = corner.sy * h / 2;
-    const cx = opposite.x + hx * c - hy * s, cy = opposite.y + hx * s + hy * c;
-    Object.assign(o, { w: round(w), h: round(h), x: round(cx - w / 2), y: round(cy - h / 2) });
-  },
-
-  up(e) {
-    if (!this.drag || e.pointerId !== this.drag.id) return;
-    this.drag = null;
-    syncInspector();
-    this.draw();
-  },
-
-  add(type, extra = {}) {
-    const world = this.size();
-    const [label, w, h] = TYPES[type];
-    const shift = (project.objects.length % 6) * 16;
-    const size = { w: extra.w || w, h: extra.h || h };
-    const o = normalize({
-      id: uid(), type, name: `${label} ${project.objects.filter(i => i.type === type).length + 1}`,
-      x: Math.round((world.w - size.w) / 2 + shift), y: Math.round((world.h - size.h) / 2 + shift),
-      rotation: 0, visible: true, ...extra, ...size
-    });
-    project.objects.push(o);
-    selectedId = o.id;
-    markDirty();
-    syncInspector();
-    this.draw();
-  },
-
-  remove() {
-    if (!this.selected()) return;
-    project.objects = project.objects.filter(o => o.id !== selectedId);
-    // прибираємо картинки, які більше не використовує жоден обʼєкт
-    for (const id of Object.keys(project.assets)) {
-      if (!project.objects.some(o => o.asset === id)) delete project.assets[id];
-    }
-    selectedId = null;
-    markDirty();
-    syncInspector();
-    this.draw();
-    toast('Обʼєкт видалено');
-  }
-};
-
-/* ---------- Інспектор ---------- */
-function syncInspector(updateVisibility = true) {
-  const o = Scene.selected();
-  const panel = $('#inspector');
-  if (updateVisibility) panel.hidden = !o;
-  if (!o) return;
-  $('#textField').hidden = !['text', 'button', 'upgrade'].includes(o.type);
-  $$('[data-for]').forEach(n => n.hidden = !n.dataset.for.split(' ').includes(o.type));
-  const skin = $('#skin');
-  skin.replaceChildren(new Option('Стандартний', ''),
-    ...Object.keys(project.assets).map((id, i) => new Option(`Мій малюнок ${i + 1}`, id)));
-  skin.value = o.asset || '';
-  skin.parentElement.hidden = o.type === 'image' || !Object.keys(project.assets).length;
-  if (updateVisibility) renderRules(o);
-  for (const input of $$('[data-prop]')) {
-    if (input === document.activeElement) continue;
-    const value = o[input.dataset.prop];
-    if (input.type === 'checkbox') input.checked = value;
-    else input.value = value ?? '';
-  }
-}
-
-function onInspectorInput(e) {
-  const input = e.target, key = input.dataset.prop, o = Scene.selected();
-  if (!key || !o) return;
-  if (input.type === 'checkbox') o[key] = input.checked;
-  else if (input.type === 'number') {
-    const v = input.valueAsNumber;
-    if (!Number.isFinite(v)) return;
-    if ((key === 'w' || key === 'h') && v < 4) return;
-    o[key] = clamp(v, -10000, 10000);
-  } else o[key] = input.value;
-  markDirty();
-  Scene.draw();
-}
-
-/* Редактор правил «коли → тоді» */
-function renderRules(o) {
-  const box = $('#rules');
-  box.replaceChildren(...o.rules.map((r, index) => {
-    const card = el('div', undefined, 'rule');
-    const field = (label, control, key, wide) => {
-      const wrap = el('label', label, wide ? 'wide' : '');
-      control.value = r[key];
-      control.addEventListener('input', () => {
-        if (control.type === 'number') {
-          if (!Number.isFinite(control.valueAsNumber)) return;
-          r[key] = clamp(control.valueAsNumber, -1000000, 1000000);
-        } else r[key] = control.value;
-        markDirty();
-        if (key === 'when' || key === 'do') renderRules(o);
-      });
-      wrap.append(control);
-      card.append(wrap);
-    };
-    const select = options => {
-      const s = el('select');
-      s.append(...options.map(([value, label]) => new Option(label, value)));
-      return s;
-    };
-    const input = type => { const i = el('input'); i.type = type; return i; };
-    field('Коли', select(Object.entries(WHEN)), 'when', true);
-    if (r.when === 'score') field('Скільки очок', input('number'), 'at', true);
-    field('Тоді', select(Object.entries(ACTIONS)), 'do', true);
-    if (['remove', 'show', 'hide'].includes(r.do)) {
-      field('Який обʼєкт', select([['self', 'Цей самий'], ['type:door', 'Усі двері'],
-        ...project.objects.filter(t => t !== o).map(t => [t.id, t.name])]), 'target', true);
-    }
-    if (['score', 'bounce', 'buyPower', 'buyAuto'].includes(r.do)) {
-      field({ score: 'Очок', bounce: 'Сила', buyPower: '+ до кліку', buyAuto: '+ очок/с' }[r.do], input('number'), 'value');
-    }
-    if (r.do === 'buyPower' || r.do === 'buyAuto') field('Ціна', input('number'), 'cost');
-    if (r.do === 'message') field('Текст', input('text'), 'text', true);
-    const del = el('button', 'Прибрати правило', 'danger');
-    del.onclick = () => { o.rules.splice(index, 1); markDirty(); renderRules(o); };
-    card.append(del);
-    return card;
-  }));
-}
-
-/* ---------- Спільне для редакторів ресурсів ---------- */
-/* Вписує полотно в доступну область зі збереженням пропорцій */
-function fitCanvas(canvas) {
-  const area = canvas.parentElement, pad = 12;
-  const s = Math.min((area.clientWidth - pad * 2) / canvas.width, (area.clientHeight - pad * 2) / canvas.height);
-  if (s <= 0) return;
-  const w = canvas.width * s, h = canvas.height * s;
-  Object.assign(canvas.style, {
-    width: w + 'px', height: h + 'px',
-    left: (area.clientWidth - w) / 2 + 'px', top: (area.clientHeight - h) / 2 + 'px'
-  });
-}
-
-function canvasPoint(canvas, e) {
-  const r = canvas.getBoundingClientRect();
-  return { x: (e.clientX - r.left) * canvas.width / r.width, y: (e.clientY - r.top) * canvas.height / r.height };
-}
-
-function loadDraft(canvas, src) {
-  const ctx = canvas.getContext('2d');
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  if (!src) return Promise.resolve();
-  return new Promise(resolve => {
-    const img = new Image();
-    img.onload = () => { ctx.drawImage(img, 0, 0); resolve(); };
-    img.onerror = () => resolve();
-    img.src = src;
-  });
-}
-
-/* Межі непрозорої частини малюнка */
-function contentBounds(canvas) {
-  const { width: w, height: h } = canvas;
-  const data = canvas.getContext('2d').getImageData(0, 0, w, h).data;
-  let x1 = w, y1 = h, x2 = -1, y2 = -1;
-  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-    if (data[(y * w + x) * 4 + 3]) {
-      x1 = Math.min(x1, x); x2 = Math.max(x2, x);
-      y1 = Math.min(y1, y); y2 = Math.max(y2, y);
-    }
-  }
-  return x2 < 0 ? null : { x: x1, y: y1, w: x2 - x1 + 1, h: y2 - y1 + 1 };
-}
-
-function addToScene(canvas, pixel) {
-  const b = contentBounds(canvas);
-  if (!b) return toast('Полотно порожнє: спочатку щось намалюй');
-  let source = canvas, size = { w: 128, h: 128 };
-  if (!pixel) {
-    source = document.createElement('canvas');
-    source.width = b.w;
-    source.height = b.h;
-    source.getContext('2d').drawImage(canvas, b.x, b.y, b.w, b.h, 0, 0, b.w, b.h);
-    const k = Math.min(1, 200 / Math.max(b.w, b.h));
-    size = { w: Math.max(8, Math.round(b.w * k)), h: Math.max(8, Math.round(b.h * k)) };
-  }
-  const src = source.toDataURL('image/png');
-  let id = Object.keys(project.assets).find(k => project.assets[k].src === src);
-  if (!id) { id = uid(); project.assets[id] = { src, pixel }; }
-  canvas.closest('dialog').close();
-  Scene.add('image', { asset: id, ...size });
-  toast('Додано на сцену');
-}
-
-/* Підключає малювання пальцем/мишкою з одним активним вказівником */
-function bindPointer(canvas, handlers) {
-  let active = null, last = null;
-  canvas.addEventListener('pointerdown', e => {
-    if (active !== null || e.button > 0) return;
-    active = e.pointerId;
-    last = canvasPoint(canvas, e);
-    canvas.setPointerCapture(active);
-    handlers.start(last);
-  });
-  canvas.addEventListener('pointermove', e => {
-    if (e.pointerId !== active) return;
-    const p = canvasPoint(canvas, e);
-    handlers.move(p, last);
-    last = p;
-  });
-  const end = e => {
-    if (e.pointerId !== active) return;
-    active = null;
-    handlers.end(e.type === 'pointerup' ? canvasPoint(canvas, e) : last);
-  };
-  canvas.addEventListener('pointerup', end);
-  canvas.addEventListener('pointercancel', end);
-}
-
-function storeDraft(key, canvas) {
-  if (contentBounds(canvas)) project.drafts[key] = canvas.toDataURL('image/png');
-  else delete project.drafts[key];
-  markDirty();
-}
-
-/* ---------- Pixel Art ---------- */
-const Pixel = {
-  canvas: $('#pixelCanvas'),
-  tool: 'draw',
-
-  init() {
-    this.canvas.width = this.canvas.height = 32;
-    this.ctx = this.canvas.getContext('2d', { willReadFrequently: true });
-    bindPointer(this.canvas, {
-      start: p => this.line(p, p),
-      move: (p, last) => this.line(last, p),
-      end: () => storeDraft('pixel', this.canvas)
-    });
-  },
-
-  async open() {
-    await loadDraft(this.canvas, project.drafts.pixel);
-    $('#pixelDialog').showModal();
-    fitCanvas(this.canvas);
-  },
-
-  line(a, b) {
-    const steps = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) * 2));
-    for (let i = 0; i <= steps; i++) {
-      const x = Math.floor(a.x + (b.x - a.x) * i / steps), y = Math.floor(a.y + (b.y - a.y) * i / steps);
-      if (this.tool === 'erase') this.ctx.clearRect(x, y, 1, 1);
-      else { this.ctx.fillStyle = $('#pixelColor').value; this.ctx.fillRect(x, y, 1, 1); }
-    }
-  },
-
-  /* PNG збільшений у 16 разів без розмиття */
-  download() {
-    const out = document.createElement('canvas');
-    out.width = out.height = 512;
-    const ctx = out.getContext('2d');
-    ctx.imageSmoothingEnabled = false;
-    ctx.drawImage(this.canvas, 0, 0, 512, 512);
-    download(out.toDataURL('image/png'), fileName(project.name) + '-sprite.png');
-  }
-};
-
-/* ---------- Graphic Editor ---------- */
-const Graphic = {
-  canvas: $('#graphicCanvas'),
-  tool: 'brush',
-  base: null,
-  start: null,
-
-  init() {
-    this.canvas.width = 640;
-    this.canvas.height = 480;
-    this.ctx = this.canvas.getContext('2d', { willReadFrequently: true });
-    bindPointer(this.canvas, {
-      start: p => this.begin(p),
-      move: (p, last) => this.drag(p, last),
-      end: p => this.finish(p)
-    });
-  },
-
-  async open() {
-    await loadDraft(this.canvas, project.drafts.graphic);
-    $('#graphicDialog').showModal();
-    fitCanvas(this.canvas);
-  },
-
-  style() {
-    const ctx = this.ctx;
-    ctx.fillStyle = ctx.strokeStyle = $('#graphicColor').value;
-    ctx.lineWidth = Number($('#graphicSize').value);
-    ctx.lineCap = ctx.lineJoin = 'round';
-  },
-
-  begin(p) {
-    this.start = p;
-    this.style();
-    if (this.tool === 'brush') this.stroke(p, p);
-    else if (this.tool === 'fill') this.fill(p);
-    else if (this.tool === 'text') this.text(p);
-    else this.base = this.ctx.getImageData(0, 0, this.canvas.width, this.canvas.height);
-  },
-
-  drag(p, last) {
-    if (this.tool === 'brush') this.stroke(last, p);
-    else if (this.base) this.shape(p);
-  },
-
-  finish(p) {
-    if (this.base) { this.shape(p); this.base = null; }
-    storeDraft('graphic', this.canvas);
-  },
-
-  stroke(a, b) {
-    const ctx = this.ctx;
-    ctx.beginPath();
-    ctx.moveTo(a.x, a.y);
-    ctx.lineTo(b.x + .01, b.y);
-    ctx.stroke();
-  },
-
-  shape(p) {
-    const ctx = this.ctx, a = this.start;
-    ctx.putImageData(this.base, 0, 0);
-    if (Math.hypot(p.x - a.x, p.y - a.y) < 2) return;
-    ctx.beginPath();
-    if (this.tool === 'line') { ctx.moveTo(a.x, a.y); ctx.lineTo(p.x, p.y); }
-    else if (this.tool === 'rect') ctx.rect(a.x, a.y, p.x - a.x, p.y - a.y);
-    else ctx.ellipse((a.x + p.x) / 2, (a.y + p.y) / 2, Math.abs(p.x - a.x) / 2, Math.abs(p.y - a.y) / 2, 0, 0, Math.PI * 2);
-    ctx.stroke();
-  },
-
-  text(p) {
-    const value = $('#graphicText').value.trim();
-    if (!value) return toast('Спочатку введи текст у поле зверху');
-    this.ctx.font = `600 ${16 + Number($('#graphicSize').value) * 2}px system-ui,sans-serif`;
-    this.ctx.textBaseline = 'middle';
-    this.ctx.textAlign = 'center';
-    this.ctx.fillText(value, p.x, p.y);
-  },
-
-  /* Заливка суміжної області з допуском для згладжених країв */
-  fill(p) {
-    const { width: w, height: h } = this.canvas;
-    const x0 = Math.floor(p.x), y0 = Math.floor(p.y);
-    if (x0 < 0 || y0 < 0 || x0 >= w || y0 >= h) return;
-    const image = this.ctx.getImageData(0, 0, w, h), d = image.data;
-    const hex = $('#graphicColor').value;
-    const color = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)).concat(255);
-    const at = (y0 * w + x0) * 4;
-    const target = [d[at], d[at + 1], d[at + 2], d[at + 3]];
-    const same = i => target.every((v, k) => Math.abs(d[i + k] - v) <= 48);
-    const seen = new Uint8Array(w * h);
-    const stack = [y0 * w + x0];
-    const region = [];
-    seen[stack[0]] = 1;
-    while (stack.length) {
-      const n = stack.pop();
-      region.push(n);
-      const x = n % w;
-      for (const m of [x > 0 ? n - 1 : -1, x < w - 1 ? n + 1 : -1, n - w, n + w]) {
-        if (m >= 0 && m < w * h && !seen[m] && same(m * 4)) { seen[m] = 1; stack.push(m); }
-      }
-    }
-    for (const n of region) d.set(color, n * 4);
-    // заходимо на 1px під напівпрозорі краї лінії, щоб не лишалось світлої облямівки
-    for (const n of region) {
-      const x = n % w;
-      for (const m of [x > 0 ? n - 1 : -1, x < w - 1 ? n + 1 : -1, n - w, n + w]) {
-        if (m < 0 || m >= w * h || seen[m]) continue;
-        const i = m * 4, a = d[i + 3] / 255;
-        if (a >= 1) continue;
-        for (let k = 0; k < 3; k++) d[i + k] = d[i + k] * a + color[k] * (1 - a);
-        d[i + 3] = 255;
-        seen[m] = 1;
-      }
-    }
-    this.ctx.putImageData(image, 0, 0);
-  }
-};
-
-/* ---------- Гра ---------- */
-const textCache = new Map();
-/* чіткий піксельний текст: прибираємо напівпрозорі краї */
-function pixelText(value, size, color) {
-  const key = `${value}|${size}|${color}`;
-  if (!textCache.has(key)) {
-    const c = document.createElement('canvas'), ctx = c.getContext('2d', { willReadFrequently: true });
-    const font = `700 ${size}px monospace`;
-    ctx.font = font;
-    c.width = Math.max(1, Math.ceil(ctx.measureText(value).width) + 2);
-    c.height = Math.ceil(size * 1.4);
-    ctx.font = font;
-    ctx.fillStyle = color;
-    ctx.textBaseline = 'middle';
-    ctx.fillText(value, 1, c.height / 2);
-    const image = ctx.getImageData(0, 0, c.width, c.height);
-    for (let i = 3; i < image.data.length; i += 4) image.data[i] = image.data[i] > 110 ? 255 : 0;
-    ctx.putImageData(image, 0, 0);
-    if (textCache.size > 300) textCache.clear();
-    textCache.set(key, c);
-  }
-  return textCache.get(key);
-}
-
-const Game = {
-  PX: 2, /* один піксель гри = 2 одиниці сцени */
-  canvas: $('#gameCanvas'),
-  keys: new Set(),
-  state: null,
-  frame: 0,
-
-  open() {
-    const world = Scene.size();
-    this.canvas.width = Math.round(world.w / this.PX);
-    this.canvas.height = Math.round(world.h / this.PX);
-    this.ctx = this.canvas.getContext('2d');
-    const hasPlayer = project.objects.some(o => o.type === 'player');
-    const side = project.mode === 'Side View';
-    $('#pad').hidden = !hasPlayer;
-    $('[data-key=jump]').hidden = !side;
-    $('[data-key=up]').style.visibility = $('[data-key=down]').style.visibility = side ? 'hidden' : '';
-    $('#gameTitle').textContent = project.name;
-    $('#gameHelp').textContent = !hasPlayer ? 'Тисни на кнопки' : side ? '← → і пробіл' : 'Стрілки або WASD';
-    $('#gameDialog').showModal();
-    fitCanvas(this.canvas);
-    this.start();
-  },
-
-  start() {
-    cancelAnimationFrame(this.frame);
-    this.keys.clear();
-    this.state = {
-      score: 0, power: 0, auto: 0, over: null, message: '', messageTime: 0, stepTime: 0,
-      objects: structuredClone(project.objects).map(o => Object.assign(o, { x0: o.x, dir: 1, vy: 0, ground: false }))
-    };
-    $('#gameOver').hidden = true;
-    let last = performance.now(), rest = 0;
-    const loop = now => {
-      rest += Math.min(.1, (now - last) / 1000);
-      last = now;
-      while (rest >= 1 / 60) { this.update(1 / 60); rest -= 1 / 60; }
-      this.draw();
-      this.frame = requestAnimationFrame(loop);
-    };
-    this.frame = requestAnimationFrame(loop);
-  },
-
-  stop() {
-    cancelAnimationFrame(this.frame);
-    this.state = null;
-    this.keys.clear();
-  },
-
-  active(o) { return !o.gone && o.visible; },
-  overlap(a, b, pad = 0) {
-    return a.x < b.x + b.w + pad && a.x + a.w > b.x - pad && a.y < b.y + b.h + pad && a.y + a.h > b.y - pad;
-  },
-  solids(self) { return this.state.objects.filter(o => o !== self && o.solid && this.active(o)); },
-
-  /* рух по одній осі з зупинкою біля твердих обʼєктів і меж сцени */
-  push(o, axis, delta) {
-    const world = Scene.size(), size = axis === 'x' ? 'w' : 'h';
-    const floor = axis === 'y' && project.mode === 'Side View' ? world.h - Scene.GRID : axis === 'y' ? world.h : world.w;
-    const before = o[axis];
-    let blocked = false;
-    o[axis] += delta;
-    for (const s of this.solids(o)) {
-      if (!this.overlap(o, s)) continue;
-      // якщо вже були всередині (так розставили в редакторі), не телепортуємо
-      if (delta > 0 && before + o[size] <= s[axis] + 1) { o[axis] = s[axis] - o[size]; blocked = true; }
-      else if (delta < 0 && before >= s[axis] + s[size] - 1) { o[axis] = s[axis] + s[size]; blocked = true; }
-    }
-    const limit = Math.max(0, floor - o[size]);
-    if (o[axis] > limit) { o[axis] = limit; blocked = true; }
-    if (o[axis] < 0) { o[axis] = 0; blocked = true; }
-    return blocked;
-  },
-
-  update(dt) {
-    const st = this.state;
-    if (!st || st.over) return;
-    st.messageTime -= dt;
-    st.score += st.auto * dt;
-    const k = this.keys;
-    let dx = (k.has('right') ? 1 : 0) - (k.has('left') ? 1 : 0);
-    let dy = (k.has('down') ? 1 : 0) - (k.has('up') ? 1 : 0);
-    const grid = project.mode === 'Grid View';
-    st.stepTime -= dt;
-    const step = grid && (dx || dy) && st.stepTime <= 0;
-    if (step) st.stepTime = .18;
-    if (!dx && !dy) st.stepTime = 0;
-
-    for (const o of st.objects) {
-      if (!this.active(o)) continue;
-      if (o.type === 'enemy' && o.range > 0) {
-        o.x += o.dir * o.speed * dt;
-        if (Math.abs(o.x - o.x0) >= o.range) { o.x = o.x0 + o.dir * o.range; o.dir *= -1; }
-      }
-      if (o.type !== 'player') continue;
-      if (project.mode === 'Side View') {
-        this.push(o, 'x', dx * o.speed * dt);
-        if ((k.has('jump') || k.has('up')) && o.ground) o.vy = -o.jump;
-        o.vy = Math.min(700, o.vy + 1400 * dt);
-        const falling = o.vy > 0;
-        const hit = this.push(o, 'y', o.vy * dt);
-        o.ground = hit && falling;
-        if (hit) o.vy = 0;
-      } else if (grid) {
-        if (!step) continue;
-        const axis = dx ? 'x' : 'y', from = o[axis];
-        if (this.push(o, axis, (dx || dy) * Scene.GRID)) o[axis] = from;
-      } else {
-        const length = Math.hypot(dx, dy) || 1;
-        this.push(o, 'x', dx / length * o.speed * dt);
-        this.push(o, 'y', dy / length * o.speed * dt);
-      }
-    }
-
-    const players = st.objects.filter(o => o.type === 'player' && this.active(o));
-    for (const o of st.objects) {
-      if (!this.active(o) || o.type === 'player') continue;
-      const toucher = players.find(p => this.overlap(p, o, o.solid ? 1 : 0));
-      if (toucher && !o.touching) this.fire(o, 'touch', toucher);
-      o.touching = !!toucher;
-    }
-    // правила «набрано очок» спрацьовують один раз
-    for (const o of st.objects) {
-      if (o.gone) continue;
-      for (const r of o.rules) {
-        if (r.when === 'score' && !r.done && st.score >= r.at) { r.done = true; this.run(o, r); }
-      }
-    }
-    if (!st.over && project.winScore > 0 && st.score >= project.winScore) this.finish('win');
-  },
-
-  /* спершу відбираємо правила, щоб «прибрати себе» не скасувало решту */
-  fire(o, when, player) {
-    for (const r of o.rules.filter(r => r.when === when)) this.run(o, r, player);
-  },
-
-  run(o, r, player) {
-    const st = this.state;
-    if (st.over) return;
-    const targets = r.target === 'self' ? [o]
-      : r.target === 'type:door' ? st.objects.filter(t => t.type === 'door')
-      : st.objects.filter(t => t.id === r.target);
-    if (r.do === 'score') st.score += r.value + (r.when === 'click' ? st.power : 0);
-    else if (r.do === 'remove') targets.forEach(t => t.gone = true);
-    else if (r.do === 'show') targets.forEach(t => t.visible = true);
-    else if (r.do === 'hide') targets.forEach(t => t.visible = false);
-    else if (r.do === 'message') { st.message = r.text; st.messageTime = 2.5; }
-    else if (r.do === 'bounce') { if (player) { player.vy = -r.value; player.ground = false; } }
-    else if (r.do === 'buyPower' || r.do === 'buyAuto') {
-      r.price = r.price ?? Math.max(0, r.cost);
-      if (st.score < r.price) { st.message = 'Не вистачає очок'; st.messageTime = 1; return; }
-      st.score -= r.price;
-      st[r.do === 'buyPower' ? 'power' : 'auto'] += r.value;
-      r.price = Math.ceil(r.price * 1.5);
-    } else if (r.do === 'win' || r.do === 'lose') this.finish(r.do);
-  },
-
-  finish(result) {
-    this.state.over = result;
-    this.keys.clear();
-    $('#gameOver b').textContent = result === 'win' ? '★ ПЕРЕМОГА ★' : 'ГРУ ЗАКІНЧЕНО';
-    $('#gameOver').hidden = false;
-  },
-
-  click(e) {
-    const st = this.state;
-    if (!st || st.over) return;
-    const c = canvasPoint(this.canvas, e), p = { x: c.x * this.PX, y: c.y * this.PX };
-    for (let i = st.objects.length - 1; i >= 0; i--) {
-      const o = st.objects[i];
-      if (!this.active(o) || !o.rules.some(r => r.when === 'click')) continue;
-      const l = Scene.toLocal(o, p);
-      if (Math.abs(l.x) <= o.w / 2 && Math.abs(l.y) <= o.h / 2) {
-        o.pressed = performance.now();
-        this.fire(o, 'click');
-        return;
-      }
-    }
-  },
-
-  draw() {
-    const st = this.state;
-    if (!st) return;
-    const ctx = this.ctx, px = this.PX, world = Scene.size();
-    ctx.setTransform(1 / px, 0, 0, 1 / px, 0, 0);
-    ctx.imageSmoothingEnabled = false;
-    Scene.drawBackground(world, ctx);
-    const text = (o, size, color) => {
-      let value = o.text;
-      const buy = o.rules.find(r => r.do === 'buyPower' || r.do === 'buyAuto');
-      if (buy) value += ` (${buy.price ?? buy.cost})`;
-      const img = pixelText(value, Math.max(11, Math.round(size / px)), color);
-      const w = Math.min(img.width * px, o.w), h = img.height * px * (w / (img.width * px));
-      ctx.imageSmoothingEnabled = false;
-      if (o.type === 'text') ctx.drawImage(pixelText(value, Math.max(11, Math.round(size / px)), '#3b2230'), -w / 2 + px, -h / 2 + px, w, h);
-      ctx.drawImage(img, -w / 2, -h / 2, w, h);
-    };
-    const now = performance.now();
-    for (const o of st.objects) {
-      if (!this.active(o)) continue;
-      ctx.save();
-      // позиція округлюється до пікселя гри, щоб картинка не «пливла»
-      ctx.translate(Math.round((o.x + o.w / 2) / px) * px, Math.round((o.y + o.h / 2) / px) * px);
-      ctx.rotate(o.rotation * Math.PI / 180);
-      if (now - o.pressed < 100) ctx.scale(.92, .92);
-      Scene.paint(ctx, o, text);
-      ctx.restore();
-    }
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    const label = (value, y) => {
-      const img = pixelText(value, 13, '#3b2230');
-      const w = Math.min(img.width, this.canvas.width - 4), x = Math.round((this.canvas.width - w) / 2);
-      woodPanel(ctx, x - 6, y, w + 12, img.height + 8, '#f6d593', '#ffe9b8', '#d9a05b', 1);
-      ctx.drawImage(img, x, y + 4, w, img.height);
-    };
-    label(`Очки: ${Math.floor(st.score)}${st.auto ? `  +${st.auto}/с` : ''}`, 3);
-    if (st.messageTime > 0 && st.message) label(st.message, 34);
-  }
-};
-
-/* ---------- Події ---------- */
-function bindTools(attr, target, after) {
-  for (const button of $$(`[data-${attr}]`)) {
-    button.onclick = () => {
-      target.tool = button.dataset[attr];
-      $$(`[data-${attr}]`).forEach(b => b.setAttribute('aria-pressed', b === button));
-      if (after) after();
-    };
-  }
-}
-
-function bindEvents() {
-  $('#newBtn').onclick = () => { $('#newForm').reset(); $$('#newForm select').forEach(n => n.disabled = false); $('#newDialog').returnValue = ''; $('#newDialog').showModal(); };
-  $('#newForm').addEventListener('submit', async e => {
-    e.preventDefault();
-    const f = e.target.elements;
-    const name = f.name.value.trim();
-    if (!name) return toast('Введи назву проєкту');
-    const p = {
-      id: uid(), name, genre: f.genre.value, orientation: f.orientation.value, mode: f.mode.value,
-      created: Date.now(), updated: Date.now(), winScore: 0, objects: [], assets: {}, drafts: {},
-      ...makeTemplate(f.template.value)
-    };
-    $('#newDialog').close();
-    openProject(p);
-    await save();
-  });
-  /* шаблон сам задає жанр, орієнтацію та режим */
-  $('#newForm').elements.template.onchange = e => {
-    const f = $('#newForm').elements, t = makeTemplate(e.target.value);
-    for (const key of ['genre', 'orientation', 'mode']) {
-      f[key].disabled = !!t;
-      if (t) f[key].value = t[key];
-    }
-    const auto = [...e.target.options].map(o => o.text);
-    if (!f.name.value || auto.includes(f.name.value)) f.name.value = t ? e.target.selectedOptions[0].text : '';
-  };
-  $('#importBtn').onclick = () => $('#importFile').click();
-  $('#importFile').onchange = async e => {
-    const file = e.target.files[0];
-    e.target.value = '';
-    if (!file) return;
-    if (file.size > 20e6) return toast('Файл завеликий (понад 20 МБ)');
-    let p;
-    try { p = parseProject(await file.text()); }
-    catch (err) { return toast('Це не файл проєкту 2D Game Studio'); }
-    try { await Store.put(p); toast('Проєкт імпортовано'); renderHome(); }
-    catch (err) { toast('Не вдалося зберегти імпортований проєкт'); }
-  };
-  $$('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
-
-  $('#backBtn').onclick = closeProject;
-  $('#saveBtn').onclick = async () => { if (await save()) toast('Збережено'); };
-  $('#exportBtn').onclick = () => exportProject(project);
-  $('#picker').append(...Object.entries(TYPES).filter(([type]) => type !== 'image').map(([type, [label]]) => {
-    const b = el('button', label);
-    b.type = 'button';
-    b.dataset.add = type;
-    b.onclick = () => { $('#addDialog').close(); Scene.add(type); };
-    return b;
-  }));
-  $('#addOpen').onclick = () => $('#addDialog').showModal();
-  $('#settingsOpen').onclick = () => { $('#winScore').value = project.winScore; $('#settingsDialog').showModal(); };
-  $('#winScore').oninput = e => { project.winScore = Math.max(0, e.target.valueAsNumber || 0); markDirty(); };
-  $('#addRule').onclick = () => {
-    const o = Scene.selected();
-    if (!o) return;
-    if (o.rules.length >= 20) return toast('Максимум 20 правил на обʼєкт');
-    o.rules.push(rule('touch', 'score'));
-    markDirty();
-    renderRules(o);
-  };
-  $('#skin').onchange = e => {
-    const o = Scene.selected();
-    if (!o) return;
-    if (e.target.value) o.asset = e.target.value;
-    else delete o.asset;
-    markDirty();
-    Scene.draw();
-  };
-  $('#playBtn').onclick = () => Game.open();
-  $('#restartBtn').onclick = $('#againBtn').onclick = () => Game.start();
-  $('#gameDialog').addEventListener('close', () => Game.stop());
-  Game.canvas.addEventListener('pointerdown', e => Game.click(e));
-  for (const b of $$('[data-key]')) {
-    const key = b.dataset.key;
-    b.addEventListener('pointerdown', e => { e.preventDefault(); b.setPointerCapture(e.pointerId); Game.keys.add(key); });
-    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(type, () => Game.keys.delete(key));
-    b.addEventListener('contextmenu', e => e.preventDefault());
-  }
-  const KEYMAP = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', Space: 'jump' };
-  document.addEventListener('keydown', e => {
-    if (!Game.state || !KEYMAP[e.code]) return;
-    e.preventDefault();
-    Game.keys.add(KEYMAP[e.code]);
-  });
-  document.addEventListener('keyup', e => { if (KEYMAP[e.code]) Game.keys.delete(KEYMAP[e.code]); });
-  window.addEventListener('blur', () => Game.keys.clear());
-  $('#deleteBtn').onclick = () => Scene.remove();
-  $('#deselectBtn').onclick = () => { selectedId = null; syncInspector(); Scene.draw(); };
-  $('#inspector').addEventListener('input', onInspectorInput);
-  $('#inspector').addEventListener('change', () => syncInspector());
-
-  const c = Scene.canvas;
-  c.addEventListener('pointerdown', e => Scene.down(e));
-  c.addEventListener('pointermove', e => Scene.move(e));
-  c.addEventListener('pointerup', e => Scene.up(e));
-  c.addEventListener('pointercancel', e => Scene.up(e));
-
-  $('#pixelOpen').onclick = () => Pixel.open();
-  $('#pixelAdd').onclick = () => addToScene(Pixel.canvas, true);
-  $('#pixelDownload').onclick = () => Pixel.download();
-  $('#graphicOpen').onclick = () => Graphic.open();
-  $('#graphicAdd').onclick = () => addToScene(Graphic.canvas, false);
-  $('#graphicDownload').onclick = () => download(Graphic.canvas.toDataURL('image/png'), fileName(project.name) + '-art.png');
-  bindTools('ptool', Pixel);
-  bindTools('gtool', Graphic, () => { $('#graphicText').hidden = Graphic.tool !== 'text'; });
-  for (const [button, editor, key] of [['#pixelClear', Pixel, 'pixel'], ['#graphicClear', Graphic, 'graphic']]) {
-    $(button).onclick = async () => {
-      if (!await ask('Очистити полотно?', 'Малюнок буде стерто.', 'Очистити')) return;
-      editor.ctx.clearRect(0, 0, editor.canvas.width, editor.canvas.height);
-      storeDraft(key, editor.canvas);
-    };
-  }
-
-  document.addEventListener('keydown', e => {
-    if (!project || document.querySelector('dialog[open]')) return;
-    if ((e.ctrlKey || e.metaKey) && e.code === 'KeyS') { e.preventDefault(); save(); return; }
-    if (e.target.matches('input,select')) return;
-    if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); Scene.remove(); }
-    if (e.key === 'Escape') { selectedId = null; syncInspector(); Scene.draw(); }
-  });
-
-  const flush = () => { if (dirty) save(); };
-  document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });
-  window.addEventListener('pagehide', flush);
-  window.addEventListener('beforeunload', e => { if (dirty) { flush(); e.preventDefault(); e.returnValue = ''; } });
-
-  new ResizeObserver(() => Scene.resize()).observe($('.stage'));
-  const paintObserver = new ResizeObserver(entries => entries.forEach(en => fitCanvas(en.target.querySelector('canvas'))));
-  $$('.paint-area').forEach(a => paintObserver.observe(a));
-}
-
-async function init() {
-  Pixel.init();
-  Graphic.init();
-  bindEvents();
-  try {
-    await Store.open();
-    // просимо браузер не очищати дані самовільно (якщо підтримується)
-    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-  } catch (e) {
-    showStorageWarning();
-  }
-  renderHome();
-}
-init();
-</script>
+<script src="core.js"></script>
+<script src="data.js"></script>
+<script src="project.js"></script>
+<script src="editor.js"></script>
+<script src="paint.js"></script>
+<script src="game.js"></script>
+<script src="world.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
